@@ -39,6 +39,32 @@ export class SiteOrderComponent implements OnInit {
   // Модальное окно напоминания о печати (для самовывоза)
   showPrintReminderModal: boolean = false;
 
+  // Модальное окно причины отказа администратора
+  showRejectionModal = false;
+  rejectionCategory = '';
+  rejectionReason = '';
+  rejectionAction = '';
+  rejectionComment = '';
+  pendingRejectionStatus: number | null = null;
+
+  readonly rejectionCategories = ['Нет товара', 'Брак', 'Другое'];
+  readonly rejectionReasons: { [key: string]: string[] } = {
+    'Нет товара': [
+      'Товар отсутствует на складе.',
+      'Товар снят с продажи / снят с остатков.',
+      'Товар ожидается, но срок поставки не подходит клиенту.'
+    ],
+    'Брак': ['Товар не соответствует заявленным характеристикам.'],
+    'Другое': [
+      'Клиент передумал.',
+      'Клиент не выходит на связь.',
+      'Ошибка в заявке (неверно указан товар/количество).',
+      'Изменение условий доставки / оплаты.'
+    ]
+  };
+  readonly rejectionActions = ['Предложить замену', 'Поставить в лист ожидания', 'Просто отказать'];
+
+
   // QR-код для этикетки (base64)
   labelQrCodeDataUrl: string = '';
 
@@ -127,7 +153,7 @@ export class SiteOrderComponent implements OnInit {
     return this.getAvailableStatuses().some(s => s.value === statusValue);
   }
 
-  
+
   skipRealisation(): void {
     const confirmSkip = confirm(
       '⚠️ ВНИМАНИЕ: Если реализация уже была создана в 1С, ее номер необходимо ввести обязательно!\n\n' +
@@ -568,8 +594,64 @@ export class SiteOrderComponent implements OnInit {
     return 'Для перевода заказа в статус <strong>"Готов к выдаче"</strong> необходимо указать номер реализации товаров и услуг.';
   }
 
+  onRejectionCategoryChange(): void {
+    this.rejectionReason = '';
+    this.rejectionAction = '';
+    this.rejectionComment = '';
+  }
+
+  closeRejectionModal(): void {
+    if (this.isSaving) return;
+    this.showRejectionModal = false;
+    this.pendingRejectionStatus = null;
+    this.rejectionCategory = '';
+    this.rejectionReason = '';
+    this.rejectionAction = '';
+    this.rejectionComment = '';
+  }
+
+  confirmRejection(): void {
+    if (this.pendingRejectionStatus === null || !this.rejectionCategory || !this.rejectionReason) return;
+
+    const payload = {
+      id: this.orderId,
+      unProcessedReason: JSON.stringify({
+        category: this.rejectionCategory,
+        reason: this.rejectionReason,
+        action: this.rejectionAction || null,
+        comment: this.rejectionComment?.trim() || null
+      })
+    };
+
+    this.isSaving = true;
+    this.orderApi.updateOrderRejection(this.orderId, payload).subscribe({
+      next: () => {
+        const status = this.pendingRejectionStatus!;
+        this.showRejectionModal = false;
+        this.pendingRejectionStatus = null;
+        this.rejectionCategory = '';
+        this.rejectionReason = '';
+        this.rejectionAction = '';
+        this.rejectionComment = '';
+        this.executeStatusChangeOnly(status);
+      },
+      error: (error) => {
+        this.errorMessage = 'Не удалось сохранить причину отказа: ' + (error.message || 'Неизвестная ошибка');
+        this.isSaving = false;
+      }
+    });
+  }
+
   changeStatus(newStatus: number): void {
     if (!this.order || !this.isStatusAvailable(newStatus)) return;
+
+    // Для отмены администратором сначала обязательно запрашиваем причину отказа.
+    if (newStatus === 12) {
+      this.pendingRejectionStatus = newStatus;
+      this.showRejectionModal = true;
+      return;
+    }
+
 
     // Показываем модалку ввода реализации, если:
     // 1. Это статус "Готов к выдаче" (8)
@@ -578,7 +660,7 @@ export class SiteOrderComponent implements OnInit {
       this.pendingStatusChange = newStatus;
       this.realisationNumber = this.order.realisationNumber || '';
       this.showRealisationModal = true;
-      
+
       setTimeout(() => {
         if (this.realisationInput?.nativeElement) {
           this.realisationInput.nativeElement.focus();

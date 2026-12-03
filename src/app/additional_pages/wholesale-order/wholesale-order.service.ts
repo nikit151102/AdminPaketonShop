@@ -96,7 +96,7 @@ export class WholesaleOrderService {
 
     getOrder(id: string): Observable<ApiResponse<WholesaleOrderDetail>> {
         return this.http.get<ApiResponse<WholesaleOrderDetail>>(
-            `${this.baseUrl}/${id}`, 
+            `${this.baseUrl}/${id}`,
             { headers: this.getHeaders() }
         );
     }
@@ -111,8 +111,8 @@ export class WholesaleOrderService {
         salePercent?: number | null;
     }): Observable<any> {
         return this.http.put(
-            `${this.baseUrl}/${id}`, 
-            data, 
+            `${this.baseUrl}/${id}`,
+            data,
             { headers: this.getHeaders() }
         );
     }
@@ -123,32 +123,43 @@ export class WholesaleOrderService {
         documentTypes.forEach(type => formData.append('orderDocumentTypes', type.toString()));
 
         return this.http.put(
-            `${this.baseUrl}/AddDocuments/${id}`, 
+            `${this.baseUrl}/AddDocuments/${id}`,
             formData,
             { headers: this.getFormDataHeaders() }
         );
     }
 
+    deleteDocument(idOrder: string, id: string): Observable<any> {
+        return this.http.delete(
+            `${this.domain}/api/Entities/WholesaleOrder/DeleteDocuments/${idOrder}`,
+            {
+                body: [id],
+                headers: this.getHeaders()
+            }
+        );
+    }
+
+
     activateOrder(id: string): Observable<any> {
         return this.http.put(
-            `${this.baseUrl}/activate/${id}`, 
-            {}, 
+            `${this.baseUrl}/activate/${id}`,
+            {},
             { headers: this.getHeaders() }
         );
     }
 
     deactivateOrder(id: string): Observable<any> {
         return this.http.put(
-            `${this.baseUrl}/deactivate/${id}`, 
-            {}, 
+            `${this.baseUrl}/deactivate/${id}`,
+            {},
             { headers: this.getHeaders() }
         );
     }
 
     authenticate(email: string = 'Admin1@gmail.com', password: string = 'QweQwe11'): Observable<AuthResponse> {
         return this.http.post<AuthResponse>(
-            `${this.domain}/auth/authentication`, 
-            { email, password }, 
+            `${this.domain}/auth/authentication`,
+            { email, password },
             {
                 headers: new HttpHeaders({
                     'Content-Type': 'application/json',
@@ -171,4 +182,5 @@ export class WholesaleOrderService {
     private setToken(token: string): void {
         localStorage.setItem(this.tokenKey, token);
     }
+
 }

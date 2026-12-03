@@ -166,6 +166,24 @@ export class OrderApiService {
     );
   }
 
+
+  updateOrderRejection(id: string, payload: {
+    id: string;
+    unProcessedReason: string;
+  }): Observable<any> {
+    const body = {
+      id,
+      unProcessedReason: payload.unProcessedReason
+    };
+
+    return this.http.put(`${this.apiUrl}/api/Entities/DeliveryOrder/${id}`, body, {
+      headers: this.getHeaders(),
+      responseType: 'text'
+    }).pipe(
+      catchError(error => this.handleError(error, () => this.updateOrderRejection(id, payload)))
+    );
+  }
+
   changeRealisationNumber(id: string, realisationNumber: string): Observable<any> {
     const body = {
       id: id,

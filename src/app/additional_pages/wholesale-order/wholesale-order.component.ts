@@ -1,6 +1,6 @@
 import { Component, OnInit, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms'; // Добавлено для ngModel
+import { FormsModule } from '@angular/forms';
 import { ActivatedRoute } from '@angular/router';
 import { WholesaleOrderService, WholesaleOrderDetail } from './wholesale-order.service';
 
@@ -19,6 +19,10 @@ export class WholesaleOrderComponent implements OnInit {
   order: any | null = null;
   isLoading = true;
   isUploading = false;
+  readonly maxContractFileSize = 20 * 1024 * 1024;
+  readonly allowedContractExtensions = ['pdf', 'doc', 'docx'];
+  contractFileError = '';
+  private submitInProgress = false;
 
   // Свойства модальных окон
   showContractModal = false;
@@ -64,6 +68,19 @@ export class WholesaleOrderComponent implements OnInit {
     link.click();
   }
 
+  deleteDocument(id: string) {
+    this.orderService.deleteDocument(this.orderId, id).subscribe({
+      next: () => {
+        alert('Документ успешно удалён!');
+        this.loadOrderDetails();
+      },
+      error: (err) => {
+        console.error('Ошибка удаления документа', err);
+        alert('Ошибка при удалении документа');
+      }
+    });
+  }
+
   // --- Договор ---
   openContractModal(): void {
     this.modalMode = 'contract';
@@ -71,6 +88,7 @@ export class WholesaleOrderComponent implements OnInit {
     this.selectedViewPriceType = this.order?.viewPriceType ?? null;
     this.salePercentInput = this.order?.salePercent != null ? this.order.salePercent * 100 : null;
     this.contractFile = null;
+    this.contractFileError = '';
   }
 
   openSecurityCheckModal(): void {
@@ -89,9 +107,33 @@ export class WholesaleOrderComponent implements OnInit {
     this.showContractModal = false;
   }
 
+
+  private getFileExtension(fileName: string): string {
+    return fileName.split('.').pop()?.toLowerCase() || '';
+  }
+
+  private validateContractFile(file: File): string {
+    if (!this.allowedContractExtensions.includes(this.getFileExtension(file.name))) {
+      return 'Поддерживаются только файлы PDF, DOC и DOCX.';
+    }
+    if (file.size > this.maxContractFileSize) return 'Размер договора не должен превышать 20 МБ.';
+    if (!file.size) return 'Выбран пустой файл.';
+    return '';
+  }
+
   onContractFileSelected(event: Event): void {
     const input = event.target as HTMLInputElement;
-    this.contractFile = input.files?.[0] ?? null;
+    const file = input.files?.[0] ?? null;
+    this.contractFileError = '';
+    if (!file) return;
+    const error = this.validateContractFile(file);
+    if (error) {
+      this.contractFile = null;
+      this.contractFileError = error;
+      input.value = '';
+      return;
+    }
+    this.contractFile = file;
   }
 
   onSecurityCheckFileSelected(event: Event): void {
@@ -104,7 +146,9 @@ export class WholesaleOrderComponent implements OnInit {
       this.salePercentInput !== null &&
       this.salePercentInput >= 0 &&
       this.salePercentInput <= 8 &&
-      this.contractFile !== null;
+      this.contractFile !== null &&
+      !this.validateContractFile(this.contractFile) &&
+      !this.contractFileError;
   }
 
   isSecurityFormValid(): boolean {
@@ -126,8 +170,10 @@ export class WholesaleOrderComponent implements OnInit {
   }
 
   submitContract(): void {
-    if (!this.isContractFormValid() || !this.contractFile) return;
+    if (this.submitInProgress || !this.isContractFormValid() || !this.contractFile) return;
+    if (!confirm('Проверьте тип цены, скидку и файл договора. Отправить договор?')) return;
 
+    this.submitInProgress = true;
     this.isUploading = true;
     const payload = {
       id: this.orderId,
@@ -137,17 +183,19 @@ export class WholesaleOrderComponent implements OnInit {
 
     this.orderService.updateOrder(this.orderId, payload).subscribe({
       next: () => {
-        this.orderService.addDocuments(this.orderId, [this.contractFile!], [99]).subscribe({
+        this.orderService.addDocuments(this.orderId, [this.contractFile!], [100]).subscribe({
           next: () => {
             alert('Договор успешно подписан и загружен!');
             this.closeContractModal();
             this.loadOrderDetails();
             this.isUploading = false;
+            this.submitInProgress = false;
           },
           error: (err) => {
             console.error('Ошибка загрузки договора', err);
-            alert('Данные договора сохранены, но файл загрузить не удалось.');
+            alert('Данные договора сохранены, но файл загрузить не удалось. Повторите отправку.');
             this.isUploading = false;
+            this.submitInProgress = false;
           }
         });
       },
@@ -155,6 +203,7 @@ export class WholesaleOrderComponent implements OnInit {
         console.error('Ошибка обновления договора', err);
         alert('Не удалось сохранить данные договора.');
         this.isUploading = false;
+        this.submitInProgress = false;
       }
     });
   }
@@ -205,11 +254,11 @@ export class WholesaleOrderComponent implements OnInit {
   }
 
   hasDocument(type: number): boolean {
-    return !!this.order?.orderDocuments?.some((doc:any) => doc.orderDocumentType === type);
+    return !!this.order?.orderDocuments?.some((doc: any) => doc.orderDocumentType === type);
   }
 
   hasContract(): boolean {
-    return this.hasDocument(99);
+    return this.hasDocument(100) || this.hasDocument(99);
   }
 
   hasSecurityCheck(): boolean {

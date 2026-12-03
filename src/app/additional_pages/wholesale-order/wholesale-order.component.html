@@ -6,8 +6,7 @@
         <div class="eyebrow">ОПТОВАЯ ЗАЯВКА</div>
         <div class="title-line">
           <h1>Заявка №{{ order.number }}</h1>
-          <button class="copy-btn" type="button" title="Скопировать номер"
-            >
+          <button class="copy-btn" type="button" title="Скопировать номер">
             <span>⧉</span>
           </button>
         </div>
@@ -19,8 +18,7 @@
 
       <div class="header-status">
         <span class="status-label">СТАТУС ЗАЯВКИ</span>
-        <span class="status-badge"
-          [ngClass]="{
+        <span class="status-badge" [ngClass]="{
             'status-created': order.wholesaleOrderStatus === 1,
             'status-processing': order.wholesaleOrderStatus === 2,
             'status-docs': order.wholesaleOrderStatus === 3,
@@ -60,7 +58,8 @@
           <div class="heading-icon partner-icon">⌂</div>
           <div>
             <div class="panel-kicker">КОНТРАГЕНТ</div>
-            <h2>{{ order.partnerInstance?.partner?.shortName || order.partnerInstance?.partner?.fullName || 'Не указан' }}</h2>
+            <h2>{{ order.partnerInstance?.partner?.shortName || order.partnerInstance?.partner?.fullName || 'Не указан'
+              }}</h2>
           </div>
           <span class="entity-badge" *ngIf="order.wholesalePartnerType === 1">Юр. лицо / ИП</span>
           <span class="entity-badge" *ngIf="order.wholesalePartnerType === 2">Физ. лицо</span>
@@ -109,11 +108,13 @@
           </div>
           <div class="fact-card">
             <span class="fact-label">Тип цены</span>
-            <strong>{{ order.viewPriceType === 3 ? 'Опт' : order.viewPriceType === 4 ? 'Опт межгород' : 'Не назначен' }}</strong>
+            <strong>{{ order.viewPriceType === 3 ? 'Опт' : order.viewPriceType === 4 ? 'Опт межгород' : 'Не назначен'
+              }}</strong>
           </div>
           <div class="fact-card accent-fact">
             <span class="fact-label">Скидка</span>
-            <strong>{{ order.salePercent != null ? ((order.salePercent * 100) | number:'1.0-2') + '%' : 'Не назначена' }}</strong>
+            <strong>{{ order.salePercent != null ? ((order.salePercent * 100) | number:'1.0-2') + '%' : 'Не назначена'
+              }}</strong>
           </div>
           <div class="fact-card">
             <span class="fact-label">Период действия</span>
@@ -150,7 +151,8 @@
                   <span *ngSwitchDefault>Не указана</span>
                 </ng-container>
               </strong>
-              <small *ngIf="order.prepaymentPercent != null">{{ order.prepaymentPercent * 100 | number:'1.0-2' }}% от суммы</small>
+              <small *ngIf="order.prepaymentPercent != null">{{ order.prepaymentPercent * 100 | number:'1.0-2' }}% от
+                суммы</small>
             </div>
           </div>
 
@@ -158,7 +160,8 @@
             <div class="payment-icon clock-icon">◷</div>
             <div>
               <span class="data-label">Отсрочка платежа</span>
-              <strong>{{ order.paymentDeferralDaysCount != null ? order.paymentDeferralDaysCount + ' дней' : 'Не задана' }}</strong>
+              <strong>{{ order.paymentDeferralDaysCount != null ? order.paymentDeferralDaysCount + ' дней' : 'Не задана'
+                }}</strong>
               <small>
                 <ng-container [ngSwitch]="order.paymentDeferralType">
                   <span *ngSwitchCase="1">Отсрочка платежа</span>
@@ -173,7 +176,8 @@
         <div class="payment-summary" *ngIf="order.prepaymentPercent != null || order.paymentDeferralDaysCount != null">
           <span>Итоговые условия</span>
           <strong>
-            {{ order.prepaymentPercent != null ? 'Предоплата ' + (order.prepaymentPercent * 100 | number:'1.0-2') + '%' : 'Без указанной предоплаты' }}
+            {{ order.prepaymentPercent != null ? 'Предоплата ' + (order.prepaymentPercent * 100 | number:'1.0-2') + '%'
+            : 'Без указанной предоплаты' }}
             <span class="summary-separator">•</span>
             {{ order.paymentDeferralDaysCount != null ? 'Отсрочка ' + order.paymentDeferralDaysCount + ' дн.' : 'Без отсрочки' }}
           </strong>
@@ -233,6 +237,10 @@
               (click)="downloadDocument(doc.fileInfo.url, doc.fileInfo.fileName)" title="Скачать">
               ↓
             </button>
+                        <button class="download-btn" type="button"
+              (click)="deleteDocument(doc.id)" title="Удалить">
+              x
+            </button>
           </div>
         </div>
         <ng-template #noDocs>
@@ -254,12 +262,12 @@
           </div>
         </div>
 
-        <button class="action-primary" type="button" (click)="openContractModal()"
-          *ngIf="!hasContract()" [disabled]="isUploading">
+        <button class="action-primary" type="button" (click)="openContractModal()" *ngIf="!hasContract()"
+          [disabled]="isUploading ">
           <span class="action-icon">✓</span>
           <span>
-            <strong>Подписать договор</strong>
-            <small>Условия цены + файл договора</small>
+            <strong>Прикрепить договор</strong>
+            <small>Загрузите свой договор в PDF или Word</small>
           </span>
           <span class="arrow">→</span>
         </button>
@@ -290,6 +298,7 @@
           </span>
         </div>
 
+
         <div class="action-divider"></div>
 
         <button class="state-action danger-action" type="button" (click)="deactivate()"
@@ -297,8 +306,7 @@
           <span>⊘</span>
           <span>Заблокировать оптовые цены</span>
         </button>
-        <button class="state-action success-action" type="button" (click)="activate()"
-          [disabled]="order.isUse">
+        <button class="state-action success-action" type="button" (click)="activate()" [disabled]="order.isUse">
           <span>↗</span>
           <span>Разблокировать оптовые цены</span>
         </button>
@@ -340,25 +348,25 @@
         <label class="field">
           <span>Процент скидки</span>
           <div class="input-suffix">
-            <input type="number" [(ngModel)]="salePercentInput" name="salePercent" min="0" max="8" step="1" placeholder="Например, 1">
+            <input type="number" [(ngModel)]="salePercentInput" name="salePercent" min="0" max="8" step="1"
+              placeholder="Например, 1">
             <b>%</b>
           </div>
           <small>Допустимое значение от 0 до 8%.</small>
         </label>
 
         <div class="form-section-title">Файл договора</div>
+
         <label class="file-drop" [class.has-file]="contractFile">
           <span class="file-drop-icon">⇧</span>
           <span class="file-drop-content">
-            <strong>{{ contractFile ? contractFile.name : 'Прикрепить подписанный договор или архив' }}</strong>
-            <small>{{ contractFile ? ((contractFile.size / 1024) | number:'1.0-0') + ' КБ' : 'PDF, DOC, DOCX, JPG, PNG, ZIP, RAR, 7Z' }}</small>
+            <strong>{{ contractFile ? contractFile.name : 'Прикрепить свой договор' }}</strong>
+            <small>{{ contractFile ? ((contractFile.size / 1024) | number:'1.0-0') + ' КБ' : 'PDF, DOC, DOCX · до 20 МБ' }}</small>
           </span>
-          <input 
-            type="file" 
-            (change)="onContractFileSelected($event)" 
-            accept=".pdf,.doc,.docx,.jpg,.png,.zip,.rar,.7z" 
+          <input type="file" (change)="onContractFileSelected($event)" accept=".pdf,.doc,.docx"
             [disabled]="isUploading">
         </label>
+        <small class="field-error" *ngIf="contractFileError">{{ contractFileError }}</small>
       </div>
 
       <div class="modal-footer">
@@ -395,7 +403,8 @@
         <label class="field" *ngIf="selectedPrepaymentType === 1">
           <span>Процент предоплаты</span>
           <div class="input-suffix">
-            <input type="number" [(ngModel)]="prepaymentPercentInput" name="prepaymentPercent" min="0" max="100" step="1" placeholder="Например, 30">
+            <input type="number" [(ngModel)]="prepaymentPercentInput" name="prepaymentPercent" min="0" max="100"
+              step="1" placeholder="Например, 30">
             <b>%</b>
           </div>
           <small>В запрос уйдёт дробное значение: 30% → 0.3.</small>
@@ -414,7 +423,8 @@
         <label class="field" *ngIf="selectedPaymentDeferralType === 0">
           <span>Количество дней отсрочки</span>
           <div class="input-suffix">
-            <input type="number" [(ngModel)]="paymentDeferralDaysInput" name="paymentDeferralDaysCount" min="0" step="1" placeholder="Например, 14">
+            <input type="number" [(ngModel)]="paymentDeferralDaysInput" name="paymentDeferralDaysCount" min="0" step="1"
+              placeholder="Например, 14">
             <b>дн.</b>
           </div>
         </label>
@@ -426,7 +436,8 @@
             <strong>{{ securityCheckFile ? securityCheckFile.name : 'Прикрепить файл проверки СБ' }}</strong>
             <small>{{ securityCheckFile ? ((securityCheckFile.size / 1024) | number:'1.0-0') + ' КБ' : 'PDF, DOC, DOCX, JPG, PNG' }}</small>
           </span>
-          <input type="file" (change)="onSecurityCheckFileSelected($event)" accept=".pdf,.doc,.docx,.jpg,.png" [disabled]="isUploading">
+          <input type="file" (change)="onSecurityCheckFileSelected($event)" accept=".pdf,.doc,.docx,.jpg,.png"
+            [disabled]="isUploading">
         </label>
       </div>
 
@@ -441,6 +452,7 @@
     </ng-template>
   </div>
 </div>
+
 
 <ng-template #loadingTpl>
   <div class="loading-state">

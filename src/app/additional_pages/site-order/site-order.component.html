@@ -597,6 +597,47 @@
   </button>
 </div>
 
+<!-- Модальное окно выбора причины отказа администратором -->
+<div class="modal-overlay" *ngIf="showRejectionModal" (click)="closeRejectionModal()">
+  <div class="modal-content rejection-modal" (click)="$event.stopPropagation()">
+    <div class="modal-header">
+      <h3><span aria-hidden="true"></span> Причина отказа</h3>
+      <button class="modal-close" (click)="closeRejectionModal()" [disabled]="isSaving" title="Закрыть">×</button>
+    </div>
+    <div class="modal-body">
+      <p class="modal-hint">Укажите причину отмены заказа администратором.</p>
+
+      <label class="rejection-label" for="rejection-category">Категория отказа</label>
+      <select id="rejection-category" class="rejection-select" [(ngModel)]="rejectionCategory"
+        (ngModelChange)="onRejectionCategoryChange()">
+        <option value="" disabled>Выберите категорию</option>
+        <option *ngFor="let category of rejectionCategories" [value]="category">{{ category }}</option>
+      </select>
+
+      <ng-container *ngIf="rejectionCategory">
+        <label class="rejection-label" for="rejection-reason">Причина</label>
+        <select id="rejection-reason" class="rejection-select" [(ngModel)]="rejectionReason">
+          <option value="" disabled>Выберите причину</option>
+          <option *ngFor="let reason of rejectionReasons[rejectionCategory]" [value]="reason">{{ reason }}</option>
+        </select>
+      </ng-container>
+
+      <ng-container *ngIf="rejectionCategory === 'Другое' || rejectionCategory === 'Нет товара'">
+        <label class="rejection-label" for="rejection-comment">Комментарий администратора *</label>
+        <textarea id="rejection-comment" class="rejection-textarea" [(ngModel)]="rejectionComment"
+          rows="3" placeholder="Укажите подробности отказа"></textarea>
+      </ng-container>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-secondary" (click)="closeRejectionModal()" [disabled]="isSaving">Отмена</button>
+      <button class="btn btn-primary" (click)="confirmRejection()"
+        [disabled]="isSaving || !rejectionCategory || !rejectionReason ">
+        {{ isSaving ? 'Сохранение...' : 'Подтвердить отказ' }}
+      </button>
+    </div>
+  </div>
+</div>
+
 <!-- Модальное окно ввода номера реализации -->
 <div class="modal-overlay" *ngIf="showRealisationModal" (click)="closeRealisationModal()">
   <div class="modal-content" (click)="$event.stopPropagation()">

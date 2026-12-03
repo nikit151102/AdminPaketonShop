@@ -2028,3 +2028,40 @@ $status-colors: (
     opacity: 1;
   }
 }
+
+/* Поля модального окна причины отказа */
+.rejection-modal {
+  .rejection-label {
+    display: block;
+    margin: 16px 0 7px;
+    color: #334155;
+    font-size: 13px;
+    font-weight: 700;
+  }
+
+  .rejection-select,
+  .rejection-textarea {
+    display: block;
+    width: 100%;
+    min-height: 44px;
+    padding: 10px 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 10px;
+    background: #fff;
+    color: #0f172a;
+    font: inherit;
+    box-sizing: border-box;
+  }
+
+  .rejection-textarea {
+    resize: vertical;
+    min-height: 88px;
+  }
+
+  .rejection-select:focus,
+  .rejection-textarea:focus {
+    outline: none;
+    border-color: #3b82f6;
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.12);
+  }
+}
