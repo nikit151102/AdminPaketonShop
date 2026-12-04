@@ -22,6 +22,25 @@ export class WholesaleOrderComponent implements OnInit {
   readonly maxContractFileSize = 20 * 1024 * 1024;
   readonly allowedContractExtensions = ['pdf', 'doc', 'docx'];
   contractFileError = '';
+
+  // Дополнительные документы: типы взяты из используемой формы регистрации
+  // и из существующей логики договора/проверки СБ.
+  readonly additionalDocumentTypes = [
+    { id: 1, name: 'Решение о создании ООО' },
+    { id: 2, name: 'Устав' },
+    { id: 3, name: 'Решение о назначении директора' },
+    { id: 5, name: 'Карточка предприятия' },
+    { id: 6, name: 'Свидетельство ОГРН' },
+    { id: 7, name: 'Свидетельство ИНН/КПП' },
+    { id: 8, name: 'Свидетельство ОГРНИП' },
+    { id: 9, name: 'Паспорт' },
+    { id: 98, name: 'Документ проверки СБ' },
+    { id: 99, name: 'Документ (тип 99)' },
+    { id: 100, name: 'Договор' }
+  ];
+  additionalDocumentType = 1;
+  additionalFiles: File[] = [];
+  additionalFileError = '';
   private submitInProgress = false;
 
   // Свойства модальных окон
@@ -60,6 +79,11 @@ export class WholesaleOrderComponent implements OnInit {
     });
   }
 
+  /** Управление документами доступно только при наличии токена в localStorage. */
+  hasStoredToken(): boolean {
+    return typeof localStorage !== 'undefined' && !!localStorage.getItem('super_token');
+  }
+
   downloadDocument(url: string, fileName: string): void {
     const link = document.createElement('a');
     link.href = url;
@@ -69,6 +93,7 @@ export class WholesaleOrderComponent implements OnInit {
   }
 
   deleteDocument(id: string) {
+    if (!this.hasStoredToken()) return;
     this.orderService.deleteDocument(this.orderId, id).subscribe({
       next: () => {
         alert('Документ успешно удалён!');
@@ -267,13 +292,14 @@ export class WholesaleOrderComponent implements OnInit {
 
   // --- Загрузка других документов ---
   uploadDocument(type: number, event: Event): void {
+    if (!this.hasStoredToken()) return;
     const input = event.target as HTMLInputElement;
     if (!input.files || input.files.length === 0) return;
 
     const files = Array.from(input.files);
     this.isUploading = true;
 
-    this.orderService.addDocuments(this.orderId, files, [type]).subscribe({
+    this.orderService.addDocuments(this.orderId, files, files.map(() => type)).subscribe({
       next: () => {
         alert('Документ успешно загружен!');
         this.loadOrderDetails();
@@ -283,6 +309,65 @@ export class WholesaleOrderComponent implements OnInit {
       error: (err) => {
         console.error('Ошибка загрузки файла', err);
         alert('Ошибка при загрузке файла');
+        this.isUploading = false;
+      }
+    });
+  }
+
+  onAdditionalFilesSelected(event: Event): void {
+    const input = event.target as HTMLInputElement;
+    const files = Array.from(input.files ?? []);
+    this.additionalFileError = '';
+
+    if (!files.length) {
+      this.additionalFiles = [];
+      return;
+    }
+
+    const allowedExtensions = ['pdf', 'jpg', 'jpeg', 'png', 'doc', 'docx'];
+    const maxSize = 10 * 1024 * 1024;
+    const invalidFile = files.find(file => {
+      const extension = this.getFileExtension(file.name);
+      return !allowedExtensions.includes(extension) || file.size === 0 || file.size > maxSize;
+    });
+
+    if (invalidFile) {
+      const extension = this.getFileExtension(invalidFile.name);
+      if (!allowedExtensions.includes(extension)) {
+        this.additionalFileError = `Файл «${invalidFile.name}»: разрешены PDF, JPG, PNG, DOC и DOCX.`;
+      } else if (!invalidFile.size) {
+        this.additionalFileError = `Файл «${invalidFile.name}» пустой.`;
+      } else {
+        this.additionalFileError = `Файл «${invalidFile.name}» превышает 10 МБ.`;
+      }
+      this.additionalFiles = [];
+      input.value = '';
+      return;
+    }
+
+    this.additionalFiles = files;
+  }
+
+  uploadAdditionalDocuments(): void {
+    if (!this.hasStoredToken()) return;
+    if (this.isUploading || !this.orderId || !this.additionalFiles.length) return;
+
+    this.isUploading = true;
+    const files = [...this.additionalFiles];
+    // Для каждого файла передаём соответствующий тип документа.
+    const documentTypes = files.map(() => Number(this.additionalDocumentType));
+
+    this.orderService.addDocuments(this.orderId, files, documentTypes).subscribe({
+      next: () => {
+        alert('Файлы успешно добавлены к заявке!');
+        this.additionalFiles = [];
+        this.additionalFileError = '';
+        this.isUploading = false;
+        this.loadOrderDetails();
+      },
+      error: (err) => {
+        console.error('Ошибка добавления документов', err);
+        alert('Не удалось добавить файлы. Попробуйте ещё раз.');
         this.isUploading = false;
       }
     });

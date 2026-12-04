@@ -1265,3 +1265,45 @@ h1 {
 .generated-file-name, .file-choice-or, .field-hint { color: #748074; font-size: 11px; }
 .field-error { display: block; margin-top: 7px; color: #c0392b; font-size: 12px; }
 .generation-error { padding: 18px 10px; }
+
+
+/* Дополнительная загрузка документов в карточке заявки */
+.additional-upload {
+  display: grid;
+  gap: 12px;
+  margin-top: 18px;
+  padding-top: 16px;
+  border-top: 1px solid $line;
+}
+
+.additional-upload .field {
+  display: grid;
+  gap: 6px;
+  color: $ink;
+  font-size: 12px;
+  font-weight: 650;
+}
+
+.additional-upload select {
+  width: 100%;
+  min-height: 42px;
+  padding: 9px 11px;
+  border: 1px solid $line;
+  border-radius: 9px;
+  background: #fff;
+  color: $ink;
+  font: inherit;
+}
+
+.selected-file-list {
+  display: grid;
+  gap: 5px;
+  color: #647064;
+  font-size: 11px;
+  overflow-wrap: anywhere;
+}
+
+.upload-additional-btn {
+  width: 100%;
+  justify-content: center;
+}

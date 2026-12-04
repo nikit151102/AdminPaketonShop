@@ -238,6 +238,7 @@
               ↓
             </button>
                         <button class="download-btn" type="button"
+              *ngIf="hasStoredToken()"
               (click)="deleteDocument(doc.id)" title="Удалить">
               x
             </button>
@@ -250,6 +251,49 @@
             <span>Загруженные файлы появятся здесь</span>
           </div>
         </ng-template>
+
+        <div class="additional-upload" *ngIf="hasStoredToken()">
+          <div class="form-section-title">Добавить файлы</div>
+
+          <label class="field">
+            <span>Тип документа</span>
+            <select [(ngModel)]="additionalDocumentType" name="additionalDocumentType"
+              [disabled]="isUploading">
+              <option *ngFor="let type of additionalDocumentTypes" [ngValue]="type.id">
+                {{ type.name }}
+              </option>
+            </select>
+          </label>
+
+          <label class="file-drop" [class.has-file]="additionalFiles.length > 0">
+            <span class="file-drop-icon">⇧</span>
+            <span class="file-drop-content">
+              <strong>
+                {{ additionalFiles.length
+                  ? 'Выбрано файлов: ' + additionalFiles.length
+                  : 'Выбрать файлы для загрузки' }}
+              </strong>
+              <small>PDF, JPG, PNG, DOC, DOCX · до 10 МБ каждый</small>
+            </span>
+            <input type="file" multiple accept=".pdf,.jpg,.jpeg,.png,.doc,.docx"
+              (change)="onAdditionalFilesSelected($event)" [disabled]="isUploading">
+          </label>
+
+          <small class="field-error" *ngIf="additionalFileError">{{ additionalFileError }}</small>
+
+          <div class="selected-file-list" *ngIf="additionalFiles.length">
+            <span *ngFor="let file of additionalFiles">
+              {{ file.name }} · {{ (file.size / 1024) | number:'1.0-0' }} КБ
+            </span>
+          </div>
+
+          <button class="modal-submit upload-additional-btn" type="button"
+            (click)="uploadAdditionalDocuments()"
+            [disabled]="isUploading || !additionalFiles.length || !!additionalFileError">
+            <span *ngIf="isUploading" class="spinner"></span>
+            {{ isUploading ? 'Загрузка…' : 'Загрузить файлы' }}
+          </button>
+        </div>
       </article>
 
       <!-- Actions -->
