@@ -1,4 +1,377 @@
+<!-- products.component.html -->
 <div class="products-management">
+<<<<<<< HEAD
+    <!-- Уведомления -->
+    <div class="notification-stack" id="notification-stack"></div>
+
+    <!-- Заголовок -->
+    <div class="management-header">
+        <div class="header-content">
+            <div class="title-section">
+                <div class="title-badge">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <rect x="2" y="7" width="20" height="14" rx="2" ry="2" />
+                        <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16" />
+                    </svg>
+                    <span>Каталог товаров</span>
+                </div>
+                <h1 class="page-title">
+                    Номенклатура
+                </h1>
+                <p class="page-description">Управление ассортиментом, ценами и остатками</p>
+            </div>
+
+            <div class="header-actions">
+                <button class="icon-button" (click)="exportToCSV()" [disabled]="!products.length" title="Экспорт">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                        <polyline points="7 10 12 15 17 10" />
+                        <line x1="12" y1="15" x2="12" y2="3" />
+                    </svg>
+                </button>
+                <button class="icon-button" (click)="importFromCSV()" title="Импорт">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                        <polyline points="7 10 12 15 17 10" />
+                        <line x1="12" y1="15" x2="12" y2="3" />
+                    </svg>
+                </button>
+                <button class="primary-button" (click)="startCreate()">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="12" y1="5" x2="12" y2="19" />
+                        <line x1="5" y1="12" x2="19" y2="12" />
+                    </svg>
+                    Добавить товар
+                </button>
+            </div>
+        </div>
+
+        <!-- Статистика -->
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-value">{{ totalProductsCount}}</div>
+                <div class="stat-label">Всего товаров</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value">{{ activeProductsCount }}</div>
+                <div class="stat-label">Активных</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value">{{ categories.length }}</div>
+                <div class="stat-label">Категорий</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value">{{ measurementUnits.length }}</div>
+                <div class="stat-label">Ед. измерения</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Панель управления -->
+    <div class="control-panel">
+        <div class="control-section">
+            <!-- Поиск -->
+            <div class="search-container">
+                <svg class="search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                    stroke-width="2">
+                    <circle cx="11" cy="11" r="8" />
+                    <line x1="21" y1="21" x2="16.65" y2="16.65" />
+                </svg>
+                <input type="text" [(ngModel)]="searchQuery" (ngModelChange)="onSearchChange($event)"
+                    placeholder="Поиск по названию или артикулу..." class="search-input">
+                <button *ngIf="searchQuery" class="clear-search" (click)="searchQuery = ''; loadProducts()">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="18" y1="6" x2="6" y2="18" />
+                        <line x1="6" y1="6" x2="18" y2="18" />
+                    </svg>
+                </button>
+            </div>
+
+            <!-- Быстрые действия -->
+            <div class="quick-actions">
+                <button class="btn-view-mode" [class.active]="viewMode === 'grid'" (click)="viewMode = 'grid'">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <rect x="3" y="3" width="7" height="7" />
+                        <rect x="14" y="3" width="7" height="7" />
+                        <rect x="3" y="14" width="7" height="7" />
+                        <rect x="14" y="14" width="7" height="7" />
+                    </svg>
+                </button>
+                <button class="btn-view-mode" [class.active]="viewMode === 'list'" (click)="viewMode = 'list'">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="8" y1="6" x2="21" y2="6" />
+                        <line x1="8" y1="12" x2="21" y2="12" />
+                        <line x1="8" y1="18" x2="21" y2="18" />
+                        <line x1="3" y1="6" x2="3.01" y2="6" />
+                        <line x1="3" y1="12" x2="3.01" y2="12" />
+                        <line x1="3" y1="18" x2="3.01" y2="18" />
+                    </svg>
+                </button>
+                <button class="btn-filter" [class.active]="showFilters" (click)="toggleFilters()">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <polygon points="22 3 2 3 10 13 10 21 14 18 14 13 22 3" />
+                    </svg>
+                    Фильтры
+                </button>
+                <button class="btn-clear" (click)="clearFilters()">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="18" y1="6" x2="6" y2="18" />
+                        <line x1="6" y1="6" x2="18" y2="18" />
+                    </svg>
+                    Сбросить
+                </button>
+            </div>
+        </div>
+
+        <!-- Расширенные фильтры -->
+        <div class="filters-panel" *ngIf="showFilters">
+            <div class="filter-group">
+                <label>Категория:</label>
+                <select [(ngModel)]="selectedCategoryId" (change)="applyFilters()">
+                    <option value="">Все категории</option>
+                    <option *ngFor="let cat of categories" [value]="cat.id">{{ cat.name }}</option>
+                </select>
+            </div>
+
+            <div class="filter-group">
+                <label>Ед. измерения:</label>
+                <select [(ngModel)]="selectedMeasurementUnitId" (change)="applyFilters()">
+                    <option value="">Все</option>
+                    <option *ngFor="let unit of measurementUnits" [value]="unit.id">{{ unit.name }} ({{ unit.shortName
+                        }})</option>
+                </select>
+            </div>
+
+            <div class="filter-group price-range">
+                <label>Цена:</label>
+                <input type="number" [(ngModel)]="priceMin" (change)="applyFilters()" placeholder="от"
+                    class="price-input">
+                <span>-</span>
+                <input type="number" [(ngModel)]="priceMax" (change)="applyFilters()" placeholder="до"
+                    class="price-input">
+            </div>
+
+            <div class="filter-group sort-group">
+                <label>Сортировка:</label>
+                <select [(ngModel)]="sortField" (change)="sortBy(sortField)">
+                    <option value="fullName">По названию</option>
+                    <option value="article">По артикулу</option>
+                    <option value="retailPrice">По цене</option>
+                    <option value="createDateTime">По дате создания</option>
+                </select>
+                <button class="sort-direction"
+                    (click)="sortDirection = sortDirection === 'asc' ? 'desc' : 'asc'; loadProducts()">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <polyline *ngIf="sortDirection === 'asc'" points="18 15 12 9 6 15" />
+                        <polyline *ngIf="sortDirection === 'desc'" points="6 9 12 15 18 9" />
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Массовые действия -->
+        <div class="bulk-actions-panel" *ngIf="selectedProducts.length > 0">
+            <div class="bulk-info">
+                <input type="checkbox" [checked]="selectedProducts.length === filteredProducts.length"
+                    (change)="selectAllProducts()">
+                <span>Выбрано: {{ selectedProducts.length }} товаров</span>
+            </div>
+            <div class="bulk-controls">
+                <select [(ngModel)]="bulkAction">
+                    <option value="">Выберите действие...</option>
+                    <option value="delete">Удалить выбранные</option>
+                </select>
+                <button class="btn-primary small" (click)="executeBulkAction()" [disabled]="!bulkAction">
+                    Применить
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Основной контент -->
+    <div class="products-content">
+        <!-- Загрузка -->
+        <div class="loading-state" *ngIf="isLoading">
+            <div class="spinner"></div>
+            <p>Загрузка товаров...</p>
+        </div>
+
+        <!-- Пустое состояние -->
+        <div class="empty-state" *ngIf="!isLoading && filteredProducts.length === 0">
+            <div class="empty-icon">
+                <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                    <rect x="2" y="7" width="20" height="14" rx="2" ry="2" />
+                    <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16" />
+                </svg>
+            </div>
+            <h3>Товары не найдены</h3>
+            <p>Попробуйте изменить условия поиска или добавьте первый товар</p>
+            <button class="primary-button" (click)="startCreate()">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <line x1="12" y1="5" x2="12" y2="19" />
+                    <line x1="5" y1="12" x2="19" y2="12" />
+                </svg>
+                Добавить товар
+            </button>
+        </div>
+
+        <!-- Сетка товаров -->
+        <div class="products-container" *ngIf="!isLoading && filteredProducts.length > 0">
+            <!-- Режим сетки -->
+            <div *ngIf="viewMode === 'grid'" class="products-grid">
+                <div *ngFor="let product of filteredProducts" class="product-card" [class.deleted]="product.isDeleted">
+                    <div class="product-checkbox">
+                        <input type="checkbox" [checked]="selectedProducts.includes(product.id)"
+                            (change)="toggleProductSelection(product.id)">
+                    </div>
+
+                    <div class="product-image" (click)="selectProduct(product)">
+                        <img *ngIf="product.imageInstances?.length"
+                            [src]="product.productImageLinks[0]" [alt]="product.fullName">
+                        <div *ngIf="!product.imageInstances?.length" class="image-placeholder">
+                            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="1.5">
+                                <rect x="2" y="2" width="20" height="20" rx="2.18" ry="2.18" />
+                                <circle cx="8.5" cy="8.5" r="1.5" />
+                                <polyline points="2 15 8 9 12 13 18 7 22 11" />
+                            </svg>
+                        </div>
+                        <div class="product-badge" *ngIf="getTotalStock(product) === 0">Нет в наличии</div>
+                    </div>
+
+                    <div class="product-info">
+                        <h3 class="product-title" (click)="selectProduct(product)">{{ product.fullName }}</h3>
+                        <div class="product-meta">
+                            <span class="product-article">Арт: {{ product.article }}</span>
+                            <span class="product-price">{{ formatPrice(product.retailPrice) }}</span>
+                        </div>
+
+                        <div class="product-categories">
+                            <span class="category-tag" *ngFor="let cat of product.productCategories?.slice(0,2)">
+                                {{ cat.name }}
+                            </span>
+                        </div>
+
+                        <div class="product-stock">
+                            <span [class.out-of-stock]="getTotalStock(product) === 0">
+                                Остаток: {{ getTotalStock(product) }} {{
+                                getMeasurementUnitName(product.measurementUnit?.id) }}
+                            </span>
+                        </div>
+
+                        <div class="product-actions">
+                            <button class="action-btn" (click)="startEdit(product); $event.stopPropagation()"
+                                title="Редактировать">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2">
+                                    <path d="M17 3l4 4L7 21H3v-4L17 3z" />
+                                </svg>
+                            </button>
+                            <button class="action-btn danger"
+                                (click)="selectedProduct = product; showDeleteConfirm = true; $event.stopPropagation()"
+                                title="Удалить">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2">
+                                    <polyline points="3 6 5 6 21 6" />
+                                    <path
+                                        d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" />
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Режим списка -->
+            <div *ngIf="viewMode === 'list'" class="products-list">
+                <div class="list-header">
+                    <div class="list-checkbox">
+                        <input type="checkbox" [checked]="selectedProducts.length === filteredProducts.length"
+                            (change)="selectAllProducts()">
+                    </div>
+                    <div class="list-col">Изображение</div>
+                    <div class="list-col">Артикул</div>
+                    <div class="list-col sortable" (click)="sortBy('fullName')">
+                        Название
+                        <svg *ngIf="sortField === 'fullName'" width="12" height="12" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor">
+                            <polyline *ngIf="sortDirection === 'asc'" points="18 15 12 9 6 15" />
+                            <polyline *ngIf="sortDirection === 'desc'" points="6 9 12 15 18 9" />
+                        </svg>
+                    </div>
+                    <div class="list-col sortable" (click)="sortBy('retailPrice')">
+                        Цена
+                        <svg *ngIf="sortField === 'retailPrice'" width="12" height="12" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor">
+                            <polyline *ngIf="sortDirection === 'asc'" points="18 15 12 9 6 15" />
+                            <polyline *ngIf="sortDirection === 'desc'" points="6 9 12 15 18 9" />
+                        </svg>
+                    </div>
+                    <div class="list-col">Категории</div>
+                    <div class="list-col">Остатки</div>
+                    <div class="list-col">Действия</div>
+                </div>
+
+                <div *ngFor="let product of filteredProducts" class="list-item" [class.deleted]="product.isDeleted">
+                    <div class="list-checkbox">
+                        <input type="checkbox" [checked]="selectedProducts.includes(product.id)"
+                            (change)="toggleProductSelection(product.id)">
+                    </div>
+                    <div class="list-col">
+                        <img *ngIf="product.imageInstances?.length"
+                            [src]="product.productImageLinks[0]" class="list-image">
+                        <div *ngIf="!product.imageInstances?.length" class="list-image-placeholder">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                <rect x="2" y="2" width="20" height="20" rx="2.18" ry="2.18" />
+                            </svg>
+                        </div>
+                    </div>
+                    <div class="list-col">{{ product.article }}</div>
+                    <div class="list-col title-col" (click)="selectProduct(product)">{{ product.fullName }}</div>
+                    <div class="list-col price-col">{{ formatPrice(product.retailPrice) }}</div>
+                    <div class="list-col" style="font-size: 11px;">{{ getProductCategories(product) }}</div>
+                    <div class="list-col" [class.out-of-stock]="getTotalStock(product) === 0">{{ getTotalStock(product)
+                        }} {{ getMeasurementUnitName(product.measurementUnit?.id) }}</div>
+                    <div class="list-col actions-col">
+                        <button class="action-icon" (click)="startEdit(product)" title="Редактировать">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                <path d="M17 3l4 4L7 21H3v-4L17 3z" />
+                            </svg>
+                        </button>
+                        <button class="action-icon danger" (click)="selectedProduct = product; showDeleteConfirm = true"
+                            title="Удалить">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                <polyline points="3 6 5 6 21 6" />
+                                <path
+                                    d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" />
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Пагинация -->
+        <div class="pagination" *ngIf="totalPages > 1">
+            <button class="page-btn" [disabled]="currentPage === 0" (click)="prevPage()">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                    <polyline points="15 18 9 12 15 6" />
+                </svg>
+                Назад
+            </button>
+            <div class="page-numbers">
+                <button *ngFor="let page of generatePageNumbers()" class="page-number"
+                    [class.active]="page === currentPage + 1" [class.dots]="page === '...'" (click)="goToPage(page)">
+                    {{ page }}
+                </button>
+            </div>
+            <button class="page-btn" [disabled]="currentPage >= totalPages - 1" (click)="nextPage()">
+                Вперед
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                    <polyline points="9 18 15 12 9 6" />
+                </svg>
+            </button>
+=======
   <header class="management-header">
     <div class="header-content">
       <h1 class="page-title">Управление товарами</h1>
@@ -499,6 +872,7 @@
               </svg>
             </button>
           </div>
+>>>>>>> cb6bcc0c1e8be95c21847c2c0c55cb7a5dee8793
         </div>
       </div>
 
@@ -540,6 +914,487 @@
       </div>
     </div>
 
+<<<<<<< HEAD
+    <!-- Модальное окно создания/редактирования -->
+    <div class="modal-overlay" [class.show]="isCreating || isEditing" (click)="cancelCreate()">
+        <div class="modal-container large" (click)="$event.stopPropagation()">
+            <div class="modal-header">
+                <h2>{{ isCreating ? 'Новый товар' : 'Редактирование товара' }}</h2>
+                <button class="close-btn" (click)="isCreating ? cancelCreate() : cancelEdit()">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                        <line x1="18" y1="6" x2="6" y2="18" />
+                        <line x1="6" y1="6" x2="18" y2="18" />
+                    </svg>
+                </button>
+            </div>
+
+            <div class="modal-body">
+                <!-- Форма создания -->
+                <form *ngIf="isCreating" (ngSubmit)="createProduct()">
+                    <!-- Основная информация -->
+                    <div class="form-section">
+                        <h3>Основная информация</h3>
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label>Артикул *</label>
+                                <input type="text" [(ngModel)]="newProduct.article" name="article" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Название *</label>
+                                <input type="text" [(ngModel)]="newProduct.fullName" name="fullName" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Короткое название</label>
+                                <input type="text" [(ngModel)]="newProduct.shortName" name="shortName">
+                            </div>
+                            <div class="form-group">
+                                <label>Ед. измерения</label>
+                                <select [(ngModel)]="newProduct.measurementUnitId" name="measurementUnitId">
+                                    <option [value]="null">Не выбрано</option>
+                                    <option *ngFor="let unit of measurementUnits" [value]="unit.id">{{ unit.name }} ({{
+                                        unit.shortName }})</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>Описание</label>
+                            <textarea [(ngModel)]="newProduct.description" name="description" rows="4"></textarea>
+                        </div>
+                    </div>
+
+                    <!-- Цены -->
+                    <div class="form-section">
+                        <h3>Цены</h3>
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label>Розничная цена *</label>
+                                <input type="number" [(ngModel)]="newProduct.retailPrice" name="retailPrice" required
+                                    step="0.01">
+                            </div>
+                            <div class="form-group">
+                                <label>Розничная цена со скидкой</label>
+                                <input type="number" [(ngModel)]="newProduct.retailPriceDest" name="retailPriceDest"
+                                    step="0.01">
+                            </div>
+                            <div class="form-group">
+                                <label>Оптовая цена</label>
+                                <input type="number" [(ngModel)]="newProduct.wholesalePrice" name="wholesalePrice"
+                                    step="0.01">
+                            </div>
+                            <div class="form-group">
+                                <label>Оптовая цена со скидкой</label>
+                                <input type="number" [(ngModel)]="newProduct.wholesalePriceDest"
+                                    name="wholesalePriceDest" step="0.01">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Категории -->
+                    <div class="form-section">
+                        <h3>Категории</h3>
+                        <div class="categories-grid">
+                            <label *ngFor="let cat of categories" class="category-checkbox">
+                                <input type="checkbox" [checked]="selectedCategories.includes(cat.id)"
+                                    (change)="toggleCategory(cat.id)">
+                                <span>{{ cat.name }}</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Ключевые слова -->
+                    <div class="form-section">
+                        <div class="section-header">
+                            <h3>Ключевые слова</h3>
+                            <button type="button" class="btn-small" (click)="openKeyNameModal()">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                    <line x1="12" y1="5" x2="12" y2="19" />
+                                    <line x1="5" y1="12" x2="19" y2="12" />
+                                </svg>
+                                Новое слово
+                            </button>
+                        </div>
+                        <div class="keywords-grid">
+                            <label *ngFor="let key of keyNames" class="keyword-checkbox">
+                                <input type="checkbox" [checked]="selectedKeyNames.includes(key.id)"
+                                    (change)="toggleKeyName(key.id)">
+                                <span>{{ key.keyValue }}</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Свойства -->
+                    <div class="form-section">
+                        <div class="section-header">
+                            <h3>Характеристики</h3>
+                            <button type="button" class="btn-small" (click)="addProperty()">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                    <line x1="12" y1="5" x2="12" y2="19" />
+                                    <line x1="5" y1="12" x2="19" y2="12" />
+                                </svg>
+                                Добавить
+                            </button>
+                        </div>
+                        <div class="properties-list">
+                            <div *ngFor="let prop of productProperties; let i = index" class="property-row">
+                                <input type="text" [(ngModel)]="prop.key" [name]="'prop-key-' + i"
+                                    placeholder="Название">
+                                <input type="text" [(ngModel)]="prop.value" [name]="'prop-value-' + i"
+                                    placeholder="Значение">
+                                <button type="button" class="remove-property" (click)="removeProperty(i)"
+                                    [disabled]="productProperties.length === 1">
+                                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                        <line x1="18" y1="6" x2="6" y2="18" />
+                                        <line x1="6" y1="6" x2="18" y2="18" />
+                                    </svg>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Изображения -->
+                    <div class="form-section">
+                        <h3>Изображения</h3>
+                        <div class="upload-area" (click)="imageUpload.click()">
+                            <input #imageUpload type="file" accept="image/*" multiple (change)="onImageUpload($event)"
+                                hidden>
+                            <div class="upload-content" *ngIf="!uploadedImages.length">
+                                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                    <rect x="2" y="2" width="20" height="20" rx="2.18" ry="2.18" />
+                                    <circle cx="8.5" cy="8.5" r="1.5" />
+                                    <polyline points="2 15 8 9 12 13 18 7 22 11" />
+                                </svg>
+                                <p>Выберите изображения</p>
+                                <span>JPG, PNG, до 5MB</span>
+                            </div>
+                            <div class="upload-preview" *ngIf="uploadedImages.length">
+                                <div *ngFor="let img of uploadedImages; let i = index" class="preview-item">
+                                    <img [src]="img.preview || img.url" alt="Preview">
+                                    <button type="button" class="remove-preview"
+                                        (click)="removeImage(i); $event.stopPropagation()">
+                                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="white">
+                                            <line x1="18" y1="6" x2="6" y2="18" />
+                                            <line x1="6" y1="6" x2="18" y2="18" />
+                                        </svg>
+                                    </button>
+                                </div>
+                                <div class="add-more" (click)="imageUpload.click(); $event.stopPropagation()">
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                        <line x1="12" y1="5" x2="12" y2="19" />
+                                        <line x1="5" y1="12" x2="19" y2="12" />
+                                    </svg>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="uploading-indicator" *ngIf="isUploadingImage">
+                            <div class="spinner-small"></div>
+                            <span>Загрузка...</span>
+                        </div>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="button" class="btn-secondary" (click)="cancelCreate()">Отмена</button>
+                        <button type="submit" class="btn-primary" [disabled]="isLoading">
+                            <span *ngIf="!isLoading">Создать</span>
+                            <span *ngIf="isLoading" class="button-spinner"></span>
+                        </button>
+                    </div>
+                </form>
+
+                <!-- Форма редактирования -->
+                <form *ngIf="isEditing" (ngSubmit)="updateProduct()">
+                    <!-- Основная информация -->
+                    <div class="form-section">
+                        <h3>Основная информация</h3>
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label>Артикул *</label>
+                                <input type="text" [(ngModel)]="editProduct.article" name="editArticle" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Название *</label>
+                                <input type="text" [(ngModel)]="editProduct.fullName" name="editFullName" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Короткое название</label>
+                                <input type="text" [(ngModel)]="editProduct.shortName" name="editShortName">
+                            </div>
+                            <div class="form-group">
+                                <label>Ед. измерения</label>
+                                <select [(ngModel)]="editProduct.measurementUnitId" name="editMeasurementUnitId">
+                                    <option [value]="null">Не выбрано</option>
+                                    <option *ngFor="let unit of measurementUnits" [value]="unit.id">{{ unit.name }} ({{
+                                        unit.shortName }})</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>Описание</label>
+                            <textarea [(ngModel)]="editProduct.description" name="editDescription" rows="4"></textarea>
+                        </div>
+                    </div>
+
+                    <!-- Цены -->
+                    <div class="form-section">
+                        <h3>Цены</h3>
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label>Розничная цена *</label>
+                                <input type="number" [(ngModel)]="editProduct.retailPrice" name="editRetailPrice"
+                                    required step="0.01">
+                            </div>
+                            <div class="form-group">
+                                <label>Розничная цена со скидкой</label>
+                                <input type="number" [(ngModel)]="editProduct.retailPriceDest"
+                                    name="editRetailPriceDest" step="0.01">
+                            </div>
+                            <div class="form-group">
+                                <label>Оптовая цена</label>
+                                <input type="number" [(ngModel)]="editProduct.wholesalePrice" name="editWholesalePrice"
+                                    step="0.01">
+                            </div>
+                            <div class="form-group">
+                                <label>Оптовая цена со скидкой</label>
+                                <input type="number" [(ngModel)]="editProduct.wholesalePriceDest"
+                                    name="editWholesalePriceDest" step="0.01">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Категории -->
+                    <div class="form-section">
+                        <h3>Категории</h3>
+                        <div class="categories-grid">
+                            <label *ngFor="let cat of categories" class="category-checkbox">
+                                <input type="checkbox" [checked]="selectedCategories.includes(cat.id)"
+                                    (change)="toggleCategory(cat.id)">
+                                <span>{{ cat.name }}</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Ключевые слова -->
+                    <div class="form-section">
+                        <div class="section-header">
+                            <h3>Ключевые слова</h3>
+                            <button type="button" class="btn-small" (click)="openKeyNameModal()">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                    <line x1="12" y1="5" x2="12" y2="19" />
+                                    <line x1="5" y1="12" x2="19" y2="12" />
+                                </svg>
+                                Новое слово
+                            </button>
+                        </div>
+                        <div class="keywords-grid">
+                            <label *ngFor="let key of keyNames" class="keyword-checkbox">
+                                <input type="checkbox" [checked]="selectedKeyNames.includes(key.id)"
+                                    (change)="toggleKeyName(key.id)">
+                                <span>{{ key.keyValue }}</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Свойства -->
+                    <div class="form-section">
+                        <div class="section-header">
+                            <h3>Характеристики</h3>
+                            <button type="button" class="btn-small" (click)="addProperty()">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                    <line x1="12" y1="5" x2="12" y2="19" />
+                                    <line x1="5" y1="12" x2="19" y2="12" />
+                                </svg>
+                                Добавить
+                            </button>
+                        </div>
+                        <div class="properties-list">
+                            <div *ngFor="let prop of productProperties; let i = index" class="property-row">
+                                <input type="text" [(ngModel)]="prop.key" [name]="'edit-prop-key-' + i"
+                                    placeholder="Название">
+                                <input type="text" [(ngModel)]="prop.value" [name]="'edit-prop-value-' + i"
+                                    placeholder="Значение">
+                                <button type="button" class="remove-property" (click)="removeProperty(i)"
+                                    [disabled]="productProperties.length === 1">
+                                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                        <line x1="18" y1="6" x2="6" y2="18" />
+                                        <line x1="6" y1="6" x2="18" y2="18" />
+                                    </svg>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Существующие изображения -->
+                    <div class="form-section" *ngIf="selectedProduct?.imageInstances?.length">
+                        <h3>Текущие изображения</h3>
+                        <div class="existing-images">
+                            <div *ngFor="let img of selectedProduct?.imageInstances" class="existing-image">
+                                <img [src]="getImageUrl(img.fileInfoId)" alt="Product image">
+                                <button type="button" class="delete-image" (click)="deleteImage(img.id)">
+                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="white">
+                                        <line x1="18" y1="6" x2="6" y2="18" />
+                                        <line x1="6" y1="6" x2="18" y2="18" />
+                                    </svg>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Новые изображения -->
+                    <div class="form-section">
+                        <h3>Добавить изображения</h3>
+                        <div class="upload-area" (click)="editImageUpload.click()">
+                            <input #editImageUpload type="file" accept="image/*" multiple
+                                (change)="onImageUpload($event)" hidden>
+                            <div class="upload-content" *ngIf="!uploadedImages.length">
+                                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                    <rect x="2" y="2" width="20" height="20" rx="2.18" ry="2.18" />
+                                    <circle cx="8.5" cy="8.5" r="1.5" />
+                                    <polyline points="2 15 8 9 12 13 18 7 22 11" />
+                                </svg>
+                                <p>Выберите изображения</p>
+                                <span>JPG, PNG, до 5MB</span>
+                            </div>
+                            <div class="upload-preview" *ngIf="uploadedImages.length">
+                                <div *ngFor="let img of uploadedImages; let i = index" class="preview-item">
+                                    <img [src]="img.preview || img.url" alt="Preview">
+                                    <button type="button" class="remove-preview"
+                                        (click)="removeImage(i); $event.stopPropagation()">
+                                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="white">
+                                            <line x1="18" y1="6" x2="6" y2="18" />
+                                            <line x1="6" y1="6" x2="18" y2="18" />
+                                        </svg>
+                                    </button>
+                                </div>
+                                <div class="add-more" (click)="editImageUpload.click(); $event.stopPropagation()">
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                        <line x1="12" y1="5" x2="12" y2="19" />
+                                        <line x1="5" y1="12" x2="19" y2="12" />
+                                    </svg>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="uploading-indicator" *ngIf="isUploadingImage">
+                            <div class="spinner-small"></div>
+                            <span>Загрузка...</span>
+                        </div>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="button" class="btn-secondary" (click)="cancelEdit()">Отмена</button>
+                        <button type="submit" class="btn-primary" [disabled]="isLoading">
+                            <span *ngIf="!isLoading">Сохранить</span>
+                            <span *ngIf="isLoading" class="button-spinner"></span>
+                        </button>
+                    </div>
+                </form>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Модальное окно деталей товара -->
+    <div class="modal-overlay" [class.show]="isViewingDetails && selectedProduct" (click)="closeDetails()">
+        <div class="modal-container extra-large" (click)="$event.stopPropagation()">
+            <div class="modal-header">
+                <h2>{{ selectedProduct?.fullName }}</h2>
+                <button class="close-btn" (click)="closeDetails()">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                        <line x1="18" y1="6" x2="6" y2="18" />
+                        <line x1="6" y1="6" x2="18" y2="18" />
+                    </svg>
+                </button>
+            </div>
+
+            <div class="modal-body" *ngIf="selectedProduct">
+                <div class="details-grid">
+                    <!-- Галерея -->
+                    <div class="details-gallery">
+                        <div class="main-image">
+                            <img *ngIf="selectedProduct.imageInstances?.length"
+                                [src]="getImageUrl(selectedProduct.imageInstances[0].fileInfoId)" alt="Product">
+                            <div *ngIf="!selectedProduct.imageInstances?.length" class="no-image">
+                                <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                    <rect x="2" y="2" width="20" height="20" rx="2.18" ry="2.18" />
+                                </svg>
+                            </div>
+                        </div>
+                        <div class="thumbnails">
+                            <div *ngFor="let img of selectedProduct.imageInstances.slice(1,5)" class="thumbnail">
+                                <img [src]="getImageUrl(img.fileInfoId)" alt="Thumb">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Информация -->
+                    <div class="details-info">
+                        <div class="info-row">
+                            <span class="label">Артикул:</span>
+                            <span class="value">{{ selectedProduct.article }}</span>
+                        </div>
+                        <div class="info-row">
+                            <span class="label">Цена:</span>
+                            <span class="value price">{{ formatPrice(selectedProduct.retailPrice) }}</span>
+                        </div>
+                        <div class="info-row">
+                            <span class="label">Категории:</span>
+                            <span class="value">{{ getProductCategories(selectedProduct) }}</span>
+                        </div>
+                        <div class="info-row">
+                            <span class="label">Ед. измерения:</span>
+                            <span class="value">{{ getMeasurementUnitName(selectedProduct.measurementUnit?.id) }}</span>
+                        </div>
+                        <div class="info-row">
+                            <span class="label">Общий остаток:</span>
+                            <span class="value" [class.out-of-stock]="getTotalStock(selectedProduct) === 0">{{
+                                getTotalStock(selectedProduct) }} шт.</span>
+                        </div>
+
+                        <div class="description" *ngIf="selectedProduct.description">
+                            <h4>Описание</h4>
+                            <p>{{ selectedProduct.description }}</p>
+                        </div>
+
+                        <div class="properties" *ngIf="selectedProduct.productProperties?.length">
+                            <h4>Характеристики</h4>
+                            <div class="properties-grid">
+                                <div *ngFor="let prop of selectedProduct.productProperties" class="prop-item">
+                                    <span class="prop-name">{{ prop.propertyName }}:</span>
+                                    <span class="prop-value">{{ prop.value }}</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="remains" *ngIf="selectedProduct.remains?.length">
+                            <h4>Остатки по магазинам</h4>
+                            <div class="remains-list">
+                                <div *ngFor="let remain of selectedProduct.remains" class="remain-item">
+                                    <span class="store-name">{{ remain.productPlaceName }}</span>
+                                    <span class="store-count">{{ remain.count }} {{
+                                        getMeasurementUnitName(selectedProduct.measurementUnit?.id) }}</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="modal-actions">
+                <button class="btn-primary" (click)="startEdit(selectedProduct!); closeDetails()">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                        <path d="M17 3l4 4L7 21H3v-4L17 3z" />
+                    </svg>
+                    Редактировать
+                </button>
+                <button class="btn-danger" (click)="showDeleteConfirm = true; closeDetails()">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                        <polyline points="3 6 5 6 21 6" />
+                        <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" />
+                    </svg>
+                    Удалить
+                </button>
+                <button class="btn-secondary" (click)="closeDetails()">Закрыть</button>
+            </div>
+        </div>
+=======
     <!-- 🔹 ШАГ 2/3: Обновление цен из 1C + индексация -->
     <div *ngIf="(creationStep === 2 && creationMode === 'single') || creationStep === 3" class="modal-body">
       <div class="step-info">
@@ -604,6 +1459,7 @@
           <line x1="6" y1="6" x2="18" y2="18" />
         </svg>
       </button>
+>>>>>>> cb6bcc0c1e8be95c21847c2c0c55cb7a5dee8793
     </div>
     <div class="modal-body">
       <div class="zip-upload-area">
@@ -612,6 +1468,62 @@
           (click)="zipFileInput.click()">
           <input #zipFileInput type="file" accept=".zip" (change)="onZipFileSelected($event)" hidden />
 
+<<<<<<< HEAD
+    <!-- Модальное окно подтверждения удаления -->
+    <div class="modal-overlay" [class.show]="showDeleteConfirm" (click)="showDeleteConfirm = false">
+        <div class="modal-container small" (click)="$event.stopPropagation()">
+            <div class="modal-header">
+                <h2>Подтверждение удаления</h2>
+                <button class="close-btn" (click)="showDeleteConfirm = false">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                        <line x1="18" y1="6" x2="6" y2="18" />
+                        <line x1="6" y1="6" x2="18" y2="18" />
+                    </svg>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="warning-icon">
+                    <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                        <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" />
+                    </svg>
+                </div>
+                <p>Вы уверены, что хотите удалить товар <strong>"{{ selectedProduct?.fullName }}"</strong>?</p>
+                <p class="warning-text">Это действие нельзя отменить. Товар будет полностью удален из системы.</p>
+            </div>
+            <div class="modal-actions">
+                <button class="btn-secondary" (click)="showDeleteConfirm = false">Отмена</button>
+                <button class="btn-danger" (click)="deleteProduct()" [disabled]="isLoading">
+                    <span *ngIf="!isLoading">Удалить</span>
+                    <span *ngIf="isLoading" class="button-spinner"></span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Модальное окно создания ключевого слова -->
+    <div class="modal-overlay" [class.show]="showKeyNameModal" (click)="showKeyNameModal = false">
+        <div class="modal-container small" (click)="$event.stopPropagation()">
+            <div class="modal-header">
+                <h2>Новое ключевое слово</h2>
+                <button class="close-btn" (click)="showKeyNameModal = false">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                        <line x1="18" y1="6" x2="6" y2="18" />
+                        <line x1="6" y1="6" x2="18" y2="18" />
+                    </svg>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label>Ключевое слово</label>
+                    <input type="text" [(ngModel)]="newKeyName" placeholder="Например: смартфон, телефон, мобильный"
+                        class="form-input">
+                </div>
+            </div>
+            <div class="modal-actions">
+                <button class="btn-secondary" (click)="showKeyNameModal = false">Отмена</button>
+                <button class="btn-primary" (click)="createKeyName()">Создать</button>
+            </div>
+=======
           <!-- Состояние: файл не выбран и не загружается -->
           <ng-container *ngIf="!selectedZipFile && !isUploadingZip">
             <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
@@ -672,6 +1584,7 @@
               </div>
             </div>
           </ng-container>
+>>>>>>> cb6bcc0c1e8be95c21847c2c0c55cb7a5dee8793
         </div>
 
         <div *ngIf="zipUploadError" class="upload-error">
