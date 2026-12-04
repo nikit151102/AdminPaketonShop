@@ -47,10 +47,10 @@ const routes: Routes = [
         path: 'barcode',
         loadComponent: () => import('./tabs/barcode-management/barcode-management.component').then(m => m.BarcodeManagementComponent)
       },
-      {
-        path: 'stores',
-        loadComponent: () => import('./tabs/stores/stores.component').then(m => m.StoresComponent)
-      },
+      // {
+      //   path: 'stores',
+      //   loadComponent: () => import('./tabs/stores/stores.component').then(m => m.StoresComponent)
+      // },
       {
         path: 'reference',
         loadComponent: () => import('./tabs/reference/reference.component').then(m => m.ReferenceComponent)
