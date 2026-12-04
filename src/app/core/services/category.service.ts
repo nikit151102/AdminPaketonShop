@@ -76,9 +76,10 @@ export class CategoryService {
   }
 
   // Получение товаров категории с пагинацией
-  getCategoryProducts(categoryId: string, page: number = 0, pageSize: number = 20): Observable<CategoryProductsResponse> {
+  getCategoryProducts(categoryId: string, page: number = 0, pageSize: number = 150): Observable<CategoryProductsResponse> {
     const request = {
-      filters: [{ field: 'categoryId', values: [categoryId], type: 0 }],
+      filters: [{ field: 'Text', values: [], type: 0 },
+      { field: 'ProductCategories.Id', values: [categoryId], type: 11 }],
       sorts: [],
       page,
       pageSize
@@ -103,7 +104,7 @@ export class CategoryService {
     );
   }
 
-  getProductsByCategory(categoryId: string, page: number = 0, pageSize: number = 20): Observable<any> {
+  getProductsByCategory(categoryId: string, page: number = 0, pageSize: number = 150): Observable<any> {
     const request = {
       filters: [
         { field: 'ProductCategory.Id', values: [categoryId], type: 0 }
@@ -150,16 +151,26 @@ export class CategoryService {
     return this.http.delete(`${this.baseUrl}/${id}`);
   }
 
-  searchProducts(searchQuery: string, page: number = 0, pageSize: number = 20): Observable<any> {
+  /** Загружает ZIP-архив изображений категорий. Имя файла изображения — код категории. */
+  uploadCategoryImagesArchive(archive: File): Observable<any> {
+    const formData = new FormData();
+    formData.append('archive', archive, archive.name);
+
+    // Не задаём Content-Type вручную: браузер добавит multipart boundary.
+    const headers = new HttpHeaders({ accept: 'text/plain' });
+    return this.http.post(`${this.baseUrl}/upload_category_images_archive`, formData, { headers });
+  }
+
+  searchProducts(searchQuery: string, page: number = 0, pageSize: number = 150): Observable<any> {
     const request = {
       filters: searchQuery ? [
-        { field: 'searchQuery', values: [searchQuery], type: 0 }
+        { field: 'article', values: [searchQuery], type: 0 }
       ] : [],
       sorts: [],
       page,
       pageSize
     };
-    return this.http.post(this.searchUrl, request);
+    return this.http.post(`${environment.production}/api/Entities/ProductInstance/Filter`, request);
   }
 
   private buildCategoryTree(categories: ProductCategory[]): CategoryTreeItem[] {
@@ -191,44 +202,23 @@ export class CategoryService {
 
   // Добавление подкатегорий в категорию
   addSubCategoriesToCategory(categoryId: string, subCategoryIds: string[]): Observable<any> {
-    const request = { guids: subCategoryIds };
-    return this.http.put(`${this.baseUrl}/AddCategoryToCategory/${categoryId}`, request);
+    // API ожидает непосредственно массив Guid, без обёртки { guids: [...] }.
+    return this.http.put(`${this.baseUrl}/AddCategoryToCategory/${categoryId}`, subCategoryIds);
   }
 
-  // Удаление подкатегорий из категории
-removeSubCategoriesFromCategory(categoryId: string, subCategoryIds: string[]): Observable<any> {
-  // Создаем FormData для multipart/form-data
-  const formData = new FormData();
-  
-  // Добавляем каждый guid как отдельное поле
-  subCategoryIds.forEach(guid => {
-    formData.append('guids', guid);
-  });
-
-  // Для FormData НЕ указываем Content-Type вручную
-  const headers = new HttpHeaders({
-    'accept': 'text/plain'
-    // Content-Type браузер установит сам: 'multipart/form-data; boundary=...'
-  });
-
-  return this.http.put(
-    `${this.baseUrl}/RemoveCategoryFromCategory/${categoryId}`,
-    formData,
-    { headers }  // Заголовки передаются как отдельный объект
-  );
-}
+  // Удаление подкатегорий из категории: после отвязки категория становится самостоятельной.
+  removeSubCategoriesFromCategory(categoryId: string, subCategoryIds: string[]): Observable<any> {
+    return this.http.put(`${this.baseUrl}/RemoveCategoryFromCategory/${categoryId}`, subCategoryIds);
+  }
 
   // Обновим существующие методы для работы с товарами
   addProductsToCategory(categoryId: string, productIds: string[]): Observable<any> {
-    const request = { guids: productIds };
-    return this.http.put(`${this.baseUrl}/AddProductsToCategory/${categoryId}`, request);
+    const request = { productIds };
+    return this.http.put(`${this.baseUrl}/AddProductsToCategory/${categoryId}`, productIds);
   }
 
   removeProductsFromCategory(categoryId: string, productIds: string[]): Observable<any> {
-    const request = { guids: productIds };
-    return this.http.delete(`${this.baseUrl}/RemoveProductsFromCategory/${categoryId}`, {
-      body: request
-    });
+    return this.http.put(`${this.baseUrl}/RemoveProductsFromCategory/${categoryId}`, productIds);
   }
 
 
