@@ -1,8 +1,13 @@
 import { CommonModule } from '@angular/common';
+<<<<<<< HEAD
+import { HttpClient, HttpHeaders } from '@angular/common/http';
+import { Component, ElementRef, OnInit, ViewChild } from '@angular/core';
+=======
 import { HttpClient } from '@angular/common/http';
 import { Component, ElementRef, OnInit, ViewChild, OnDestroy } from '@angular/core';
+>>>>>>> cb6bcc0c1e8be95c21847c2c0c55cb7a5dee8793
 import { FormsModule } from '@angular/forms';
-import { Subject, debounceTime, distinctUntilChanged, takeUntil, catchError, finalize } from 'rxjs';
+import { Subject, debounceTime, distinctUntilChanged, takeUntil, catchError, finalize, of, forkJoin } from 'rxjs';
 import { environment } from '../../../../../environment';
 
 interface ProductPlace {
@@ -26,6 +31,44 @@ interface ProductPlace {
 interface Address {
   id: string;
   isDeleted: boolean;
+  country?: string;
+  region: string;
+  area: string;
+  city: string;
+  street: string;
+  house: string;
+  housing: string;
+  floorNumber: string;
+  office: string;
+  postIndex: string;
+  latitude: number;
+  longitude: number;
+  system: string;
+  transportCompanyType: number;
+}
+
+interface CreateAddressDto {
+  country?: string;
+  region: string;
+  area: string;
+  city: string;
+  street: string;
+  house: string;
+  housing: string;
+  floorNumber: string;
+  office: string;
+  postIndex: string;
+  latitude: number;
+  longitude: number;
+  system: string;
+  transportCompanyType: number;
+}
+
+interface UpdateAddressDto {
+  id: string;
+  idFrom1C?: string;
+  updaterId: string;
+  removeOldImages?: boolean;
   region: string;
   area: string;
   city: string;
@@ -118,20 +161,11 @@ interface UpdateProductPlaceDto {
   imageInstances: string[];
 }
 
-interface AddressDto {
-  region: string;
-  area: string;
-  city: string;
-  street: string;
-  house: string;
-  housing: string;
-  floorNumber: string;
-  office: string;
-  postIndex: string;
-  latitude: number;
-  longitude: number;
-  system: string;
-  transportCompanyType: number;
+interface FilterRequest {
+  filters: any[];
+  sorts: any[];
+  page: number;
+  pageSize: number;
 }
 
 interface PartnerDto {
@@ -151,6 +185,9 @@ interface ApiResponse<T> {
   totalCount?: number;
   page?: number;
   pageSize?: number;
+<<<<<<< HEAD
+  breadCrumbs?: any[];
+=======
 }
 
 interface ScheduleCell {
@@ -163,20 +200,27 @@ interface SchedulePreset {
   id: string;
   label: string;
   hours: { day: number; open: number; close: number }[];
+>>>>>>> cb6bcc0c1e8be95c21847c2c0c55cb7a5dee8793
 }
 
 @Component({
   selector: 'app-stores',
+  standalone: true,
   imports: [CommonModule, FormsModule],
   templateUrl: './stores.component.html',
-  styleUrl: './stores.component.scss'
+  styleUrls: ['./stores.component.scss']
 })
 export class StoresComponent implements OnInit, OnDestroy {
   @ViewChild('fileInput') fileInput!: ElementRef;
 
   stores: ProductPlace[] = [];
   filteredStores: ProductPlace[] = [];
+<<<<<<< HEAD
+  selectedStore: ProductPlace | null = null;
+  selectedAddress: Address | null = null;
+=======
   selectedStore: any = null;
+>>>>>>> cb6bcc0c1e8be95c21847c2c0c55cb7a5dee8793
 
   stats = {
     total: 0,
@@ -187,6 +231,13 @@ export class StoresComponent implements OnInit, OnDestroy {
   };
 
   storeTypes = [
+<<<<<<< HEAD
+    { value: 0, label: 'Розничный магазин', icon: 'store' },
+    { value: 1, label: 'Пункт выдачи', icon: 'package' },
+    { value: 2, label: 'Склад', icon: 'warehouse' },
+    { value: 3, label: 'Аптека', icon: 'pharmacy' },
+    { value: 4, label: 'Магазин партнера', icon: 'handshake' }
+=======
     { value: 0, label: 'Розничный магазин', icon: '🏪' },
     { value: 1, label: 'Склад', icon: '📦' }
   ];
@@ -209,11 +260,13 @@ export class StoresComponent implements OnInit, OnDestroy {
     { id: 'retail', label: 'Ежедневно 10:00-22:00', hours: this.daysOfWeek.map(d => ({ day: d.value, open: 10, close: 22 })) },
     { id: 'weekend', label: 'Сб-Вс 10:00-20:00', hours: [5, 6].map(d => ({ day: d, open: 10, close: 20 })) },
     { id: 'closed', label: 'Выходной', hours: [] }
+>>>>>>> cb6bcc0c1e8be95c21847c2c0c55cb7a5dee8793
   ];
 
   isLoading = false;
   isCreating = false;
   isEditing = false;
+  isEditingAddress = false;
   showDeleteConfirm = false;
   showAddressModal = false;
   showPartnerModal = false;
@@ -223,21 +276,18 @@ export class StoresComponent implements OnInit, OnDestroy {
   inlineScheduleStoreId: string | null = null;
 
   searchQuery = '';
-  sortField = 'shortName';
-  sortDirection: 'asc' | 'desc' = 'asc';
-  filters = {
-    type: 'all',
-    status: 'all',
-    hasAddress: false,
-    hasPartner: false
-  };
 
   currentPage = 1;
   itemsPerPage = 100;
   totalPages = 1;
   Math = Math;
 
+<<<<<<< HEAD
+  // Форма создания/редактирования
+  formData: any = {
+=======
   formData: CreateProductPlaceDto & UpdateProductPlaceDto & { id?: string } = {
+>>>>>>> cb6bcc0c1e8be95c21847c2c0c55cb7a5dee8793
     id: '',
     updaterId: '',
     removeOldImages: false,
@@ -254,7 +304,13 @@ export class StoresComponent implements OnInit, OnDestroy {
     imageInstances: []
   };
 
+<<<<<<< HEAD
+  // Форма адреса
+  addressForm: CreateAddressDto = {
+    country: 'Россия',
+=======
   addressForm: AddressDto = {
+>>>>>>> cb6bcc0c1e8be95c21847c2c0c55cb7a5dee8793
     region: '',
     area: '',
     city: '',
@@ -335,11 +391,26 @@ export class StoresComponent implements OnInit, OnDestroy {
   loadStores(): void {
     this.isLoading = true;
 
+<<<<<<< HEAD
+    const filterRequest: FilterRequest = {
+=======
     this.http.post<ApiResponse<ProductPlace[]>>(`${environment.production}/api/Entities/ProductPlace/Filter`, {
+>>>>>>> cb6bcc0c1e8be95c21847c2c0c55cb7a5dee8793
       filters: [],
       sorts: [],
       page: 0,
       pageSize: 100
+<<<<<<< HEAD
+    };
+
+    this.http.post<ApiResponse<ProductPlace[]>>(`${environment.production}/api/Entities/ProductPlace/Filter`, filterRequest)
+      .pipe(
+        catchError(error => {
+          console.error('Ошибка загрузки магазинов:', error);
+          return of({} as ApiResponse<ProductPlace[]>);
+        }),
+        finalize(() => this.isLoading = false)
+=======
     }).pipe(
       catchError(error => {
         console.error('Ошибка загрузки магазинов:', error);
@@ -365,6 +436,7 @@ export class StoresComponent implements OnInit, OnDestroy {
           console.error('Ошибка загрузки деталей:', error);
           return [];
         })
+>>>>>>> cb6bcc0c1e8be95c21847c2c0c55cb7a5dee8793
       )
       .subscribe((response: any) => {
         if (response && response.data) {
@@ -376,11 +448,44 @@ export class StoresComponent implements OnInit, OnDestroy {
             this.selectedStore = response.data;
           }
           this.calculateStats();
+<<<<<<< HEAD
+          this.updatePagination();
+        }
+      });
+  }
+
+  // Загрузка деталей магазина
+  loadStoreDetails(id: string): Promise<ProductPlace> {
+    return new Promise((resolve, reject) => {
+      this.http.get<ApiResponse<ProductPlace>>(`${environment.production}/api/Entities/ProductPlace/${id}`)
+        .subscribe({
+          next: (response) => {
+            if (response.data) {
+              const index = this.stores.findIndex(s => s.id === id);
+              if (index !== -1) {
+                this.stores[index] = response.data;
+              }
+              if (this.selectedStore?.id === id) {
+                this.selectedStore = response.data;
+              }
+              resolve(response.data);
+            } else {
+              reject('No data');
+            }
+          },
+          error: (error) => {
+            console.error('Ошибка загрузки деталей:', error);
+            reject(error);
+          }
+        });
+    });
+=======
           if (response.data.storeSchedule) {
             this.loadScheduleToGrid(response.data.storeSchedule);
           }
         }
       });
+>>>>>>> cb6bcc0c1e8be95c21847c2c0c55cb7a5dee8793
   }
 
   calculateStats(): void {
@@ -396,17 +501,154 @@ export class StoresComponent implements OnInit, OnDestroy {
     this.loadStoreDetails(store.id);
   }
 
+<<<<<<< HEAD
+  // ==================== УПРАВЛЕНИЕ АДРЕСАМИ ====================
+  
+  // Открыть модальное окно адреса
+  openAddressModal(): void {
+    if (this.isEditing && this.selectedStore?.address) {
+      // Редактирование существующего адреса
+      this.isEditingAddress = true;
+      this.addressForm = {
+        country: this.selectedStore.address.country || 'Россия',
+        region: this.selectedStore.address.region || '',
+        area: this.selectedStore.address.area || '',
+        city: this.selectedStore.address.city || '',
+        street: this.selectedStore.address.street || '',
+        house: this.selectedStore.address.house || '',
+        housing: this.selectedStore.address.housing || '',
+        floorNumber: this.selectedStore.address.floorNumber || '',
+        office: this.selectedStore.address.office || '',
+        postIndex: this.selectedStore.address.postIndex || '',
+        latitude: this.selectedStore.address.latitude || 0,
+        longitude: this.selectedStore.address.longitude || 0,
+        system: this.selectedStore.address.system || 'yandex',
+        transportCompanyType: this.selectedStore.address.transportCompanyType || 0
+      };
+    } else {
+      // Создание нового адреса
+      this.isEditingAddress = false;
+      this.addressForm = {
+        country: 'Россия',
+        region: '',
+        area: '',
+        city: '',
+        street: '',
+        house: '',
+        housing: '',
+        floorNumber: '',
+        office: '',
+        postIndex: '',
+        latitude: 0,
+        longitude: 0,
+        system: 'yandex',
+        transportCompanyType: 0
+      };
+    }
+    this.showAddressModal = true;
+  }
+
+  // Сохранить адрес
+  saveAddress(): void {
+    if (!this.validateAddressForm()) return;
+
+    this.isLoading = true;
+
+    if (this.isEditingAddress && this.selectedStore?.address?.id) {
+      // Обновление существующего адреса
+      const updateDto: UpdateAddressDto = {
+        id: this.selectedStore.address.id,
+        updaterId: this.selectedStore.id,
+        region: this.addressForm.region,
+        area: this.addressForm.area,
+        city: this.addressForm.city,
+        street: this.addressForm.street,
+        house: this.addressForm.house,
+        housing: this.addressForm.housing,
+        floorNumber: this.addressForm.floorNumber,
+        office: this.addressForm.office,
+        postIndex: this.addressForm.postIndex,
+        latitude: this.addressForm.latitude,
+        longitude: this.addressForm.longitude,
+        system: this.addressForm.system,
+        transportCompanyType: this.addressForm.transportCompanyType
+      };
+
+      this.http.put<ApiResponse<Address>>(`${environment.production}/api/Entities/Address/${this.selectedStore.address.id}`, updateDto)
+        .pipe(finalize(() => this.isLoading = false))
+        .subscribe({
+          next: (response) => {
+            if (response.data) {
+              this.showAddressModal = false;
+              // Обновляем данные магазина
+              if (this.selectedStore) {
+                this.loadStoreDetails(this.selectedStore.id);
+              }
+            }
+          },
+          error: (error) => {
+            console.error('Ошибка обновления адреса:', error);
+          }
+        });
+    } else {
+      // Создание нового адреса
+      this.http.post<ApiResponse<Address>>(`${environment.production}/api/Entities/Address`, this.addressForm)
+        .pipe(finalize(() => this.isLoading = false))
+        .subscribe({
+          next: (response) => {
+            if (response.data) {
+              this.formData.addressId = response.data.id;
+              this.showAddressModal = false;
+            }
+          },
+          error: (error) => {
+            console.error('Ошибка создания адреса:', error);
+          }
+        });
+    }
+  }
+
+  // Валидация формы адреса
+  validateAddressForm(): boolean {
+    this.errors = {};
+
+    if (!this.addressForm.region?.trim()) {
+      this.errors.region = 'Регион обязателен';
+    }
+    if (!this.addressForm.city?.trim()) {
+      this.errors.city = 'Город обязателен';
+    }
+    if (!this.addressForm.street?.trim()) {
+      this.errors.street = 'Улица обязательна';
+    }
+    if (!this.addressForm.house?.trim()) {
+      this.errors.house = 'Дом обязателен';
+    }
+
+    return Object.keys(this.errors).length === 0;
+  }
+
+  // ==================== УПРАВЛЕНИЕ МАГАЗИНАМИ ====================
+
+  // Создание магазина
+=======
+>>>>>>> cb6bcc0c1e8be95c21847c2c0c55cb7a5dee8793
   startCreate(): void {
     this.resetForm();
     this.initScheduleGrid();
     this.isCreating = true;
     this.isEditing = false;
+    this.selectedStore = null;
   }
 
   startEdit(store: ProductPlace): void {
+<<<<<<< HEAD
+    this.selectedStore = store;
+=======
     // Сохраняем именно редактируемый магазин, чтобы использовать его расписание.
     this.selectedStore = store;
 
+>>>>>>> cb6bcc0c1e8be95c21847c2c0c55cb7a5dee8793
     this.formData = {
       id: store.id,
       updaterId: store.id,
@@ -433,13 +675,18 @@ export class StoresComponent implements OnInit, OnDestroy {
 
     this.isEditing = true;
     this.isCreating = false;
+    this.showModal = true;
   }
 
   cancelEdit(): void {
     this.isCreating = false;
     this.isEditing = false;
+    this.showModal = false;
+    this.showAddressModal = false;
     this.selectedFiles = [];
     this.imagesToDelete = [];
+    this.selectedStore = null;
+    this.resetForm();
   }
 
   validateForm(): boolean {
@@ -464,6 +711,8 @@ export class StoresComponent implements OnInit, OnDestroy {
     return Object.keys(this.errors).length === 0;
   }
 
+<<<<<<< HEAD
+=======
   validateAddressForm(): boolean {
     this.addressErrors = {};
 
@@ -504,6 +753,7 @@ export class StoresComponent implements OnInit, OnDestroy {
     return Object.keys(this.partnerErrors).length === 0;
   }
 
+>>>>>>> cb6bcc0c1e8be95c21847c2c0c55cb7a5dee8793
   isValidEmail(email: string): boolean {
     const re = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
     return re.test(email);
@@ -532,6 +782,22 @@ export class StoresComponent implements OnInit, OnDestroy {
     };
 
     this.http.post<ApiResponse<ProductPlace>>(`${environment.production}/api/Entities/ProductPlace`, payload)
+<<<<<<< HEAD
+      .pipe(finalize(() => this.isLoading = false))
+      .subscribe({
+        next: (response) => {
+          if (response.data) {
+            if (this.selectedFiles.length > 0) {
+              this.uploadImages(response.data.id);
+            } else {
+              this.loadStores();
+              this.cancelEdit();
+            }
+          }
+        },
+        error: (error) => {
+          console.error('Ошибка создания:', error);
+=======
       .pipe(
         catchError(error => {
           console.error('Ошибка создания:', error);
@@ -555,6 +821,7 @@ export class StoresComponent implements OnInit, OnDestroy {
             this.showNotification('Магазин создан', 'success');
             this.cancelEdit();
           }
+>>>>>>> cb6bcc0c1e8be95c21847c2c0c55cb7a5dee8793
         }
       });
   }
@@ -577,7 +844,7 @@ export class StoresComponent implements OnInit, OnDestroy {
       partnerId: this.formData.partnerId,
       getInstructions: this.getInstructions.filter(i => i.trim()),
       advantageList: this.advantageList.filter(a => a.trim()),
-      imageInstances: this.formData.imageInstances.filter(img => !this.imagesToDelete.includes(img))
+      imageInstances: this.formData.imageInstances.filter((img: string) => !this.imagesToDelete.includes(img))
     };
 
     this.http.put<ApiResponse<ProductPlace>>(`${environment.production}/api/Entities/ProductPlace/${this.formData.id}`, payload)
@@ -607,9 +874,14 @@ export class StoresComponent implements OnInit, OnDestroy {
             if (this.selectedStore?.id === this.formData.id) {
               this.loadStoreDetails(this.formData.id!);
             }
-            this.showNotification('Магазин обновлен', 'success');
             this.cancelEdit();
           }
+<<<<<<< HEAD
+        },
+        error: (error) => {
+          console.error('Ошибка обновления:', error);
+=======
+>>>>>>> cb6bcc0c1e8be95c21847c2c0c55cb7a5dee8793
         }
       });
   }
@@ -775,6 +1047,21 @@ export class StoresComponent implements OnInit, OnDestroy {
       formData.append('ImageInstances', file.file);
     });
     formData.append('Id', id);
+<<<<<<< HEAD
+    
+    this.http.put<any>(`${environment.production}/api/Entities/ProductPlace/UpdateImages/${id}`, formData)
+      .subscribe({
+        next: () => {
+          this.loadStores();
+          if (this.selectedStore?.id === id) {
+            this.loadStoreDetails(id);
+          }
+          this.selectedFiles = [];
+          this.cancelEdit();
+        },
+        error: (error) => {
+          console.error('Ошибка загрузки изображений:', error);
+=======
 
     this.http.put<any>(`${environment.production}/api/Entities/ProductPlace/UpdateImages/${id}`, formData)
       .pipe(
@@ -788,6 +1075,7 @@ export class StoresComponent implements OnInit, OnDestroy {
         this.loadStores();
         if (this.selectedStore?.id === id) {
           this.loadStoreDetails(id);
+>>>>>>> cb6bcc0c1e8be95c21847c2c0c55cb7a5dee8793
         }
         this.selectedFiles = [];
         this.showNotification('Изображения загружены', 'success');
@@ -800,6 +1088,20 @@ export class StoresComponent implements OnInit, OnDestroy {
 
     this.isLoading = true;
     this.http.delete(`${environment.production}/api/Entities/ProductPlace/${this.selectedStore.id}`)
+<<<<<<< HEAD
+      .pipe(finalize(() => {
+        this.isLoading = false;
+        this.showDeleteConfirm = false;
+      }))
+      .subscribe({
+        next: () => {
+          this.loadStores();
+          this.selectedStore = null;
+        },
+        error: (error) => {
+          console.error('Ошибка удаления:', error);
+        }
+=======
       .pipe(
         catchError(error => {
           console.error('Ошибка удаления:', error);
@@ -815,6 +1117,7 @@ export class StoresComponent implements OnInit, OnDestroy {
         this.loadStores();
         this.selectedStore = null;
         this.showNotification('Магазин удален', 'success');
+>>>>>>> cb6bcc0c1e8be95c21847c2c0c55cb7a5dee8793
       });
   }
 
@@ -825,6 +1128,15 @@ export class StoresComponent implements OnInit, OnDestroy {
 
     this.http.delete(`${environment.production}/api/Entities/ProductPlace/DeleteImages/${this.selectedStore.id}`, {
       body: [imageId]
+<<<<<<< HEAD
+    }).subscribe({
+      next: () => {
+        this.loadStoreDetails(this.selectedStore!.id);
+      },
+      error: (error) => {
+        console.error('Ошибка удаления изображения:', error);
+      }
+=======
     }).pipe(
       catchError(error => {
         console.error('Ошибка удаления изображения:', error);
@@ -834,6 +1146,7 @@ export class StoresComponent implements OnInit, OnDestroy {
     ).subscribe(() => {
       this.loadStoreDetails(this.selectedStore!.id);
       this.showNotification('Изображение удалено', 'success');
+>>>>>>> cb6bcc0c1e8be95c21847c2c0c55cb7a5dee8793
     });
   }
 
@@ -928,6 +1241,13 @@ export class StoresComponent implements OnInit, OnDestroy {
         store.address?.street?.toLowerCase().includes(searchLower)
       );
     }
+<<<<<<< HEAD
+    this.currentPage = 1;
+    this.updatePagination();
+  }
+
+  // Получение типа магазина
+=======
     this.applyFilters();
   }
 
@@ -998,23 +1318,43 @@ export class StoresComponent implements OnInit, OnDestroy {
     this.sortStores();
   }
 
+>>>>>>> cb6bcc0c1e8be95c21847c2c0c55cb7a5dee8793
   getStoreTypeLabel(type: number): string {
     const storeType = this.storeTypes.find(t => t.value === type);
-    return storeType ? `${storeType.icon} ${storeType.label}` : 'Неизвестно';
+    return storeType ? storeType.label : 'Неизвестно';
+  }
+
+  getStoreTypeIcon(type: number): string {
+    const storeType = this.storeTypes.find(t => t.value === type);
+    return storeType ? storeType.icon : 'store';
   }
 
   getFullAddress(address?: Address): string {
     if (!address) return '—';
     const parts = [
+<<<<<<< HEAD
+      address.country,
+      address.region,
+      address.area,
+=======
+>>>>>>> cb6bcc0c1e8be95c21847c2c0c55cb7a5dee8793
       address.city,
       address.street,
       address.house,
       address.housing ? `корп. ${address.housing}` : '',
+      address.floorNumber ? `эт. ${address.floorNumber}` : '',
       address.office ? `оф. ${address.office}` : ''
     ].filter(p => p && p.trim());
     return parts.join(', ') || '—';
   }
 
+<<<<<<< HEAD
+  // Получение URL изображения (заглушка - нужно заменить на реальный URL)
+  getImageUrl(fileInfoId: string): string {
+    // Здесь должен быть реальный URL для получения изображения
+    // Например: `${environment.production}/api/Files/${fileInfoId}`
+    return `https://placehold.co/300x200/337321/white?text=Store`;
+=======
   formatPhone(phone: string): string {
     if (!phone) return '—';
     return phone;
@@ -1022,6 +1362,7 @@ export class StoresComponent implements OnInit, OnDestroy {
 
   getImageUrl(fileInfoId: string): string {
     return `${environment.production}/api/Files/${fileInfoId}`;
+>>>>>>> cb6bcc0c1e8be95c21847c2c0c55cb7a5dee8793
   }
 
   updatePagination(): void {
@@ -1035,7 +1376,7 @@ export class StoresComponent implements OnInit, OnDestroy {
   }
 
   goToPage(page: any): void {
-    if (page >= 1 && page <= this.totalPages) {
+    if (typeof page === 'number' && page >= 1 && page <= this.totalPages) {
       this.currentPage = page;
     }
   }
@@ -1047,11 +1388,21 @@ export class StoresComponent implements OnInit, OnDestroy {
       for (let i = 1; i <= this.totalPages; i++) pages.push(i);
     } else {
       if (this.currentPage <= 3) {
-        [1, 2, 3, 4, '...', this.totalPages].forEach(p => pages.push(p));
+        for (let i = 1; i <= 4; i++) pages.push(i);
+        pages.push('...');
+        pages.push(this.totalPages);
       } else if (this.currentPage >= this.totalPages - 2) {
-        [1, '...', this.totalPages - 3, this.totalPages - 2, this.totalPages - 1, this.totalPages].forEach(p => pages.push(p));
+        pages.push(1);
+        pages.push('...');
+        for (let i = this.totalPages - 3; i <= this.totalPages; i++) pages.push(i);
       } else {
-        [1, '...', this.currentPage - 1, this.currentPage, this.currentPage + 1, '...', this.totalPages].forEach(p => pages.push(p));
+        pages.push(1);
+        pages.push('...');
+        pages.push(this.currentPage - 1);
+        pages.push(this.currentPage);
+        pages.push(this.currentPage + 1);
+        pages.push('...');
+        pages.push(this.totalPages);
       }
     }
     return pages;
@@ -1062,10 +1413,17 @@ export class StoresComponent implements OnInit, OnDestroy {
   }
 
   showQuickView(store: ProductPlace): void {
-    this.quickViewData = { store };
-    this.isShowQuickView = true;
+    this.loadStoreDetails(store.id).then(detailedStore => {
+      this.quickViewData = { store: detailedStore };
+      this.isShowQuickView = true;
+    }).catch(() => {
+      this.quickViewData = { store };
+      this.isShowQuickView = true;
+    });
   }
 
+<<<<<<< HEAD
+=======
   openInlineSchedule(store: ProductPlace): void {
     this.inlineScheduleStoreId = store.id;
     this.showScheduleInline = true;
@@ -1307,6 +1665,7 @@ export class StoresComponent implements OnInit, OnDestroy {
       setTimeout(() => notification.remove(), 300);
     }, 3000);
   }
+>>>>>>> cb6bcc0c1e8be95c21847c2c0c55cb7a5dee8793
 
   exportData(): void {
     const data = this.filteredStores.map(store => ({
@@ -1318,6 +1677,14 @@ export class StoresComponent implements OnInit, OnDestroy {
       'Адрес': this.getFullAddress(store.address),
       'Статус': store.isDeleted ? 'Удален' : 'Активен'
     }));
+<<<<<<< HEAD
+
+    if (data.length === 0) {
+      return;
+    }
+
+=======
+>>>>>>> cb6bcc0c1e8be95c21847c2c0c55cb7a5dee8793
     const headers = Object.keys(data[0]).join(';');
     const rows = data.map(obj => Object.values(obj).map(val => `"${val}"`).join(';'));
     const csv = [headers, ...rows].join('\n');
@@ -1331,6 +1698,8 @@ export class StoresComponent implements OnInit, OnDestroy {
     this.showNotification('Данные экспортированы', 'success');
   }
 
+<<<<<<< HEAD
+=======
   generateReport(): void {
     this.showNotification('Отчет сгенерирован', 'success');
   }
@@ -1338,4 +1707,5 @@ export class StoresComponent implements OnInit, OnDestroy {
   trackByFn(index: number, item: ProductPlace): string {
     return item.id;
   }
+>>>>>>> cb6bcc0c1e8be95c21847c2c0c55cb7a5dee8793
 }

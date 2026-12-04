@@ -1,31 +1,74 @@
 <div class="store-manager">
+<<<<<<< HEAD
+=======
   <div class="notification-stack" id="notification-stack"></div>
+>>>>>>> cb6bcc0c1e8be95c21847c2c0c55cb7a5dee8793
 
   <div class="manager-header">
     <div class="header-content">
       <div class="title-section">
         <h1 class="page-title">
+<<<<<<< HEAD
+          <svg class="title-icon" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="2" y="7" width="20" height="14" rx="2" ry="2"/>
+            <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/>
+          </svg>
+=======
           <span class="title-icon">
             <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l1-5h16l1 5"/><path d="M5 9v11a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9"/><path d="M9 21V13h6v8"/></svg>
           </span>
+>>>>>>> cb6bcc0c1e8be95c21847c2c0c55cb7a5dee8793
           Управление магазинами
         </h1>
-        <p class="page-description">Точки реализации товаров и услуг</p>
       </div>
       <div class="header-actions">
+<<<<<<< HEAD
+        <button class="icon-button" (click)="exportData()" [disabled]="!stores.length" title="Экспорт">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+            <polyline points="7 10 12 15 17 10"/>
+            <line x1="12" y1="15" x2="12" y2="3"/>
+          </svg>
+=======
         <!-- <button class="icon-button" (click)="exportData()" [disabled]="!stores.length" title="Экспорт в CSV">
           <span class="icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg></span>
+>>>>>>> cb6bcc0c1e8be95c21847c2c0c55cb7a5dee8793
         </button>
         <button class="icon-button" (click)="generateReport()" title="Отчёт">
           <span class="icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg></span>
         </button> -->
         <button class="primary-button" (click)="startCreate()">
+<<<<<<< HEAD
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="12" y1="5" x2="12" y2="19"/>
+            <line x1="5" y1="12" x2="19" y2="12"/>
+          </svg>
+=======
           <span class="icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span>
+>>>>>>> cb6bcc0c1e8be95c21847c2c0c55cb7a5dee8793
           Добавить магазин
         </button>
       </div>
     </div>
     <div class="stats-grid">
+<<<<<<< HEAD
+      <div class="stat-card">
+        <div class="stat-value">{{ stats.total }}</div>
+        <div class="stat-label">Всего магазинов</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value">{{ stats.active }}</div>
+        <div class="stat-label">Активных</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value">{{ stats.deleted }}</div>
+        <div class="stat-label">Удаленных</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Основной контент -->
+=======
       <div class="stat-card"><div class="stat-value">{{ stats.total }}</div><div class="stat-label">Всего магазинов</div></div>
       <div class="stat-card"><div class="stat-value">{{ stats.active }}</div><div class="stat-label">Активные точки</div></div>
       <div class="stat-card"><div class="stat-value">{{ stats.deleted }}</div><div class="stat-label">Удалённые точки</div></div>
@@ -33,23 +76,137 @@
     </div>
   </div>
 
+>>>>>>> cb6bcc0c1e8be95c21847c2c0c55cb7a5dee8793
   <div class="content-area">
     <div class="loading-state" *ngIf="isLoading"><div class="spinner"></div><p>Загрузка...</p></div>
 
     <div class="empty-state" *ngIf="!isLoading && filteredStores.length === 0">
+<<<<<<< HEAD
+      <div class="empty-icon">
+        <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+          <rect x="2" y="7" width="20" height="14" rx="2" ry="2"/>
+          <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/>
+        </svg>
+      </div>
+      <h3>Магазины не найдены</h3>
+      <p>Добавьте первый магазин или измените параметры поиска</p>
+      <button class="primary-button" (click)="startCreate()">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <line x1="12" y1="5" x2="12" y2="19"/>
+          <line x1="5" y1="12" x2="19" y2="12"/>
+        </svg>
+=======
       <div class="empty-icon"><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 9l1-5h16l1 5"/><path d="M5 9v11a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9"/><path d="M9 21V13h6v8"/></svg></div>
       <h3>Магазины не найдены</h3>
       <p>Добавьте первый магазин или измените параметры поиска</p>
       <button class="primary-button" (click)="startCreate()">
         <span class="icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span>
+>>>>>>> cb6bcc0c1e8be95c21847c2c0c55cb7a5dee8793
         Добавить магазин
       </button>
     </div>
 
+<<<<<<< HEAD
+    <!-- Сетка магазинов -->
+    <div class="stores-grid" *ngIf="!isLoading && filteredStores.length > 0">
+      <div class="store-card" 
+           *ngFor="let store of getCurrentPageStores()"
+           [class.deleted]="store.isDeleted"
+           (click)="selectStore(store)">
+        
+        <div class="card-header">
+          <div class="card-type">
+            <div class="type-icon">
+              <svg *ngIf="getStoreTypeIcon(store.productPlaceType) === 'store'" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="2" y="7" width="20" height="14" rx="2" ry="2"/>
+                <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/>
+              </svg>
+              <svg *ngIf="getStoreTypeIcon(store.productPlaceType) === 'package'" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M12 2L2 7l10 5 10-5-10-5z"/>
+                <path d="M2 17l10 5 10-5"/>
+                <path d="M2 12l10 5 10-5"/>
+              </svg>
+              <svg *ngIf="getStoreTypeIcon(store.productPlaceType) === 'warehouse'" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M3 21h18"/>
+                <path d="M5 21V7l7-3 7 3v14"/>
+              </svg>
+              <svg *ngIf="getStoreTypeIcon(store.productPlaceType) === 'pharmacy'" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="4" y="4" width="16" height="16" rx="2"/>
+                <line x1="12" y1="8" x2="12" y2="16"/>
+                <line x1="8" y1="12" x2="16" y2="12"/>
+              </svg>
+              <svg *ngIf="getStoreTypeIcon(store.productPlaceType) === 'handshake'" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M4 9h16v8H4z"/>
+                <path d="M2 17h20"/>
+                <path d="M7 21h10"/>
+                <path d="M16 9V5a2 2 0 0 0-2-2H6"/>
+              </svg>
+            </div>
+            <span class="type-label">{{ getStoreTypeLabel(store.productPlaceType) }}</span>
+          </div>
+
+          <div class="card-status">
+            <span class="status-indicator" [class.deleted]="store.isDeleted"></span>
+            <span class="status-text">{{ store.isDeleted ? 'Удален' : 'Активен' }}</span>
+          </div>
+        </div>
+
+        <div class="card-body">
+          <h3 class="store-name">{{ store.shortName }}</h3>
+          <p class="store-fullname">{{ store.fullName }}</p>
+
+          <div class="store-contacts" *ngIf="store.phoneNumber || store.email">
+            <div class="contact-item" *ngIf="store.phoneNumber">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+              </svg>
+              <span>{{ store.phoneNumber }}</span>
+            </div>
+            <div class="contact-item" *ngIf="store.email">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="2" y="4" width="20" height="16" rx="2"/>
+                <path d="M22 7l-10 7L2 7"/>
+              </svg>
+              <span>{{ store.email }}</span>
+            </div>
+          </div>
+
+          <div class="store-address" *ngIf="store.address">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+              <circle cx="12" cy="10" r="3"/>
+            </svg>
+            <span class="address-text">{{ getFullAddress(store.address) }}</span>
+          </div>
+        </div>
+
+        <div class="card-footer">
+          <div class="card-actions">
+            <button class="action-button" (click)="showQuickView(store); $event.stopPropagation()" title="Быстрый просмотр">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+                <circle cx="12" cy="12" r="3"/>
+              </svg>
+            </button>
+            <button class="action-button" (click)="startEdit(store); $event.stopPropagation()" title="Редактировать">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M17 3l4 4L7 21H3v-4L17 3z"/>
+              </svg>
+            </button>
+            <button class="action-button delete" (click)="selectedStore = store; showDeleteConfirm = true; $event.stopPropagation()" title="Удалить">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="3 6 5 6 21 6"/>
+                <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+=======
     <div class="list-heading" *ngIf="!isLoading && filteredStores.length > 0">
       <div>
         <h2>Список торговых точек</h2>
         <p>Контакты, адрес, график работы и состояние каждой точки. Нажмите на стрелку слева, чтобы увидеть подробности.</p>
+>>>>>>> cb6bcc0c1e8be95c21847c2c0c55cb7a5dee8793
       </div>
       <div class="list-count"><strong>{{ filteredStores.length }}</strong><span>{{ filteredStores.length === 1 ? 'точка' : (filteredStores.length < 5 ? 'точки' : 'точек') }}</span></div>
     </div>
@@ -195,19 +352,47 @@
     <div class="pagination" *ngIf="filteredStores.length > itemsPerPage">
       <div class="pagination-info">Показано {{ (currentPage - 1) * itemsPerPage + 1 }}–{{ Math.min(currentPage * itemsPerPage, filteredStores.length) }} из {{ filteredStores.length }}</div>
       <div class="pagination-controls">
+<<<<<<< HEAD
+        <button class="page-button" [disabled]="currentPage === 1" (click)="goToPage(currentPage - 1)">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="15 18 9 12 15 6"/>
+          </svg>
+=======
         <button class="page-button" [disabled]="currentPage === 1" (click)="goToPage(currentPage - 1)" title="Назад">
           <span class="icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"/></svg></span>
+>>>>>>> cb6bcc0c1e8be95c21847c2c0c55cb7a5dee8793
         </button>
         <div class="page-numbers">
           <button *ngFor="let page of getPaginationPages()" class="page-number" [class.active]="page === currentPage" [class.disabled]="page === '...'" (click)="goToPage(page)">{{ page }}</button>
         </div>
+<<<<<<< HEAD
+        <button class="page-button" [disabled]="currentPage === totalPages" (click)="goToPage(currentPage + 1)">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="9 18 15 12 9 6"/>
+          </svg>
+=======
         <button class="page-button" [disabled]="currentPage === totalPages" (click)="goToPage(currentPage + 1)" title="Вперёд">
           <span class="icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg></span>
+>>>>>>> cb6bcc0c1e8be95c21847c2c0c55cb7a5dee8793
         </button>
       </div>
     </div>
   </div>
 
+<<<<<<< HEAD
+  <!-- Модальное окно создания/редактирования магазина -->
+  <div class="modal-overlay" [class.show]="isCreating || isEditing" (click)="cancelEdit()">
+    <div class="modal-container large" (click)="$event.stopPropagation()">
+      <div class="modal-header">
+        <h2 class="modal-title">
+          {{ isCreating ? 'Новый магазин' : 'Редактирование магазина' }}
+        </h2>
+        <button class="close-button" (click)="cancelEdit()">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="18" y1="6" x2="6" y2="18"/>
+            <line x1="6" y1="6" x2="18" y2="18"/>
+          </svg>
+=======
   <!-- Модальные окна для создания/редактирования магазина -->
   <div class="modal-overlay" *ngIf="isCreating || isEditing" [class.show]="isCreating || isEditing" (click)="cancelEdit()">
     <div class="modal-container large" (click)="$event.stopPropagation()">
@@ -221,6 +406,7 @@
         </h2>
         <button class="close-button" (click)="cancelEdit()" title="Закрыть">
           <span class="icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></span>
+>>>>>>> cb6bcc0c1e8be95c21847c2c0c55cb7a5dee8793
         </button>
       </div>
       <div class="modal-body">
@@ -241,7 +427,13 @@
               <div class="form-group">
                 <label class="form-label">Тип магазина</label>
                 <select class="form-select" [(ngModel)]="formData.productPlaceType" name="productPlaceType">
+<<<<<<< HEAD
+                  <option *ngFor="let type of storeTypes" [value]="type.value">
+                    {{ type.label }}
+                  </option>
+=======
                   <option *ngFor="let type of storeTypes" [value]="type.value">{{ type.label }}</option>
+>>>>>>> cb6bcc0c1e8be95c21847c2c0c55cb7a5dee8793
                 </select>
               </div>
               <div class="form-group">
@@ -267,11 +459,25 @@
             <div class="section-header">
               <h3 class="section-title">Адрес</h3>
               <button type="button" class="section-button" (click)="openAddressModal()">
+<<<<<<< HEAD
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M17 3l4 4L7 21H3v-4L17 3z"/>
+                </svg>
+=======
                 <span class="icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg></span>
+>>>>>>> cb6bcc0c1e8be95c21847c2c0c55cb7a5dee8793
                 {{ formData.addressId ? 'Изменить адрес' : 'Добавить адрес' }}
               </button>
             </div>
             <div class="address-preview" *ngIf="selectedStore?.address">
+<<<<<<< HEAD
+              <div class="address-details">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+                  <circle cx="12" cy="10" r="3"/>
+                </svg>
+                <span>{{ getFullAddress(selectedStore?.address) }}</span>
+=======
               <div class="address-details"><span class="address-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></span><span>{{ getFullAddress(selectedStore!.address!) }}</span></div>
             </div>
             <div class="address-empty" *ngIf="!selectedStore?.address && isEditing"><p>Адрес не указан</p></div>
@@ -288,6 +494,7 @@
               <div class="partner-details">
                 <span class="partner-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></span>
                 <div><div class="partner-name">{{ selectedStore!.partner!.shortName }}</div><div class="partner-info">{{ selectedStore!.partner!.fullName }}</div></div>
+>>>>>>> cb6bcc0c1e8be95c21847c2c0c55cb7a5dee8793
               </div>
             </div>
             <div class="partner-empty" *ngIf="!selectedStore?.partner && isEditing"><p>Партнёр не указан</p></div>
@@ -312,49 +519,132 @@
           <div class="form-section">
             <h3 class="section-title">Инструкции по получению</h3>
             <div class="tags-input">
+<<<<<<< HEAD
+              <div class="tags-list">
+                <span class="tag" *ngFor="let instruction of getInstructions; let i = index">
+                  {{ instruction }}
+                  <button type="button" class="tag-remove" (click)="removeGetInstruction(i)">×</button>
+                </span>
+              </div>
+              <div class="tag-input-group">
+                <input type="text" 
+                       class="tag-input"
+                       [(ngModel)]="newGetInstruction" 
+                       name="newGetInstruction"
+                       (keyup.enter)="addGetInstruction()"
+                       placeholder="Новая инструкция">
+                <button type="button" class="tag-add-button" (click)="addGetInstruction()">Добавить</button>
+              </div>
+=======
               <div class="tags-list"><span class="tag" *ngFor="let instruction of getInstructions; let i = index">{{ instruction }}<button type="button" class="tag-remove" (click)="removeGetInstruction(i)"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button></span></div>
               <div class="tag-input-group"><input type="text" class="tag-input" [(ngModel)]="newGetInstruction" name="newGetInstruction" (keyup.enter)="addGetInstruction()" placeholder="Новая инструкция"><button type="button" class="tag-add-button" (click)="addGetInstruction()"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Добавить</button></div>
+>>>>>>> cb6bcc0c1e8be95c21847c2c0c55cb7a5dee8793
             </div>
           </div>
           <div class="form-section">
             <h3 class="section-title">Преимущества</h3>
             <div class="tags-input">
+<<<<<<< HEAD
+              <div class="tags-list">
+                <span class="tag advantage" *ngFor="let advantage of advantageList; let i = index">
+                  {{ advantage }}
+                  <button type="button" class="tag-remove" (click)="removeAdvantage(i)">×</button>
+                </span>
+              </div>
+              <div class="tag-input-group">
+                <input type="text" 
+                       class="tag-input"
+                       [(ngModel)]="newAdvantage" 
+                       name="newAdvantage"
+                       (keyup.enter)="addAdvantage()"
+                       placeholder="Новое преимущество">
+                <button type="button" class="tag-add-button" (click)="addAdvantage()">Добавить</button>
+              </div>
+=======
               <div class="tags-list"><span class="tag advantage" *ngFor="let advantage of advantageList; let i = index">{{ advantage }}<button type="button" class="tag-remove" (click)="removeAdvantage(i)"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button></span></div>
               <div class="tag-input-group"><input type="text" class="tag-input" [(ngModel)]="newAdvantage" name="newAdvantage" (keyup.enter)="addAdvantage()" placeholder="Новое преимущество"><button type="button" class="tag-add-button" (click)="addAdvantage()"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Добавить</button></div>
+>>>>>>> cb6bcc0c1e8be95c21847c2c0c55cb7a5dee8793
             </div>
           </div>
           <div class="form-section">
             <h3 class="section-title">Изображения</h3>
+<<<<<<< HEAD
+            
+=======
+>>>>>>> cb6bcc0c1e8be95c21847c2c0c55cb7a5dee8793
             <div class="existing-images" *ngIf="selectedStore?.imageInstances?.length && isEditing">
               <h4 class="subsection-title">Текущие изображения</h4>
               <div class="images-grid">
                 <div *ngFor="let image of selectedStore!.imageInstances" class="image-item">
                   <div class="image-container">
                     <img [src]="getImageUrl(image.fileInfoId)" alt="Store">
+<<<<<<< HEAD
+                    <div class="image-overlay">
+                      <button type="button" class="delete-image" (click)="deleteImage(image.id)">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2">
+                          <polyline points="3 6 5 6 21 6"/>
+                          <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>
+                        </svg>
+                      </button>
+                    </div>
+=======
                     <div class="image-overlay"><button type="button" class="delete-image" (click)="deleteImage(image.id)" title="Удалить"><span class="icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-2 14a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg></span></button></div>
+>>>>>>> cb6bcc0c1e8be95c21847c2c0c55cb7a5dee8793
                   </div>
                 </div>
               </div>
             </div>
+<<<<<<< HEAD
+
+            <h4 class="subsection-title">{{ isEditing ? 'Новые изображения' : 'Изображения' }}</h4>
+=======
             <h4 class="subsection-title">Новые изображения</h4>
+>>>>>>> cb6bcc0c1e8be95c21847c2c0c55cb7a5dee8793
             <div class="upload-area" (click)="fileInput.click()">
               <input type="file" #fileInput (change)="onFileSelected($event)" accept="image/*" multiple hidden>
               <div class="upload-content" *ngIf="!selectedFiles.length">
+<<<<<<< HEAD
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                  <rect x="2" y="2" width="20" height="20" rx="2.18" ry="2.18"/>
+                  <circle cx="8.5" cy="8.5" r="1.5"/>
+                  <polyline points="2 15 8 9 12 13 18 7 22 11"/>
+                </svg>
+=======
                 <span class="upload-icon"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg></span>
+>>>>>>> cb6bcc0c1e8be95c21847c2c0c55cb7a5dee8793
                 <p>Перетащите изображения или кликните для выбора</p>
                 <span class="upload-hint">JPG, PNG, GIF до 5MB</span>
               </div>
               <div class="upload-preview" *ngIf="selectedFiles.length">
                 <div *ngFor="let file of selectedFiles; let i = index" class="preview-item">
                   <img [src]="file.preview" alt="Preview">
+<<<<<<< HEAD
+                  <button type="button" class="remove-preview" (click)="removeFile(i); $event.stopPropagation()">
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2">
+                      <line x1="18" y1="6" x2="6" y2="18"/>
+                      <line x1="6" y1="6" x2="18" y2="18"/>
+                    </svg>
+                  </button>
+                </div>
+                <div class="add-more" (click)="fileInput.click(); $event.stopPropagation()">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <line x1="12" y1="5" x2="12" y2="19"/>
+                    <line x1="5" y1="12" x2="19" y2="12"/>
+                  </svg>
+=======
                   <button type="button" class="remove-preview" (click)="removeFile(i); $event.stopPropagation()" title="Удалить"><span class="icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></span></button>
                 </div>
                 <div class="add-more" (click)="fileInput.click(); $event.stopPropagation()">
                   <span class="icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span>
+>>>>>>> cb6bcc0c1e8be95c21847c2c0c55cb7a5dee8793
                 </div>
               </div>
             </div>
           </div>
+<<<<<<< HEAD
+
+=======
+>>>>>>> cb6bcc0c1e8be95c21847c2c0c55cb7a5dee8793
           <div class="form-actions">
             <button type="button" class="secondary-button" (click)="cancelEdit()">Отмена</button>
             <button type="submit" class="primary-button" [disabled]="isLoading">
@@ -367,14 +657,131 @@
     </div>
   </div>
 
+<<<<<<< HEAD
+  <!-- Модальное окно адреса -->
+  <div class="modal-overlay" [class.show]="showAddressModal" (click)="showAddressModal = false">
+    <div class="modal-container" (click)="$event.stopPropagation()">
+      <div class="modal-header">
+        <h2 class="modal-title">{{ isEditingAddress ? 'Редактирование адреса' : 'Новый адрес' }}</h2>
+        <button class="close-button" (click)="showAddressModal = false">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="18" y1="6" x2="6" y2="18"/>
+            <line x1="6" y1="6" x2="18" y2="18"/>
+          </svg>
+        </button>
+      </div>
+
+      <div class="modal-body">
+        <div class="form-grid">
+          <div class="form-group">
+            <label class="form-label">Страна</label>
+            <input type="text" class="form-input" [(ngModel)]="addressForm.country" placeholder="Россия">
+          </div>
+
+          <div class="form-group">
+            <label class="form-label required">Регион</label>
+            <input type="text" class="form-input" [(ngModel)]="addressForm.region" [class.error]="errors.region" placeholder="Московская область">
+            <div class="error-message" *ngIf="errors.region">{{ errors.region }}</div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Район</label>
+            <input type="text" class="form-input" [(ngModel)]="addressForm.area" placeholder="Раменский район">
+          </div>
+
+          <div class="form-group">
+            <label class="form-label required">Город</label>
+            <input type="text" class="form-input" [(ngModel)]="addressForm.city" [class.error]="errors.city" placeholder="Москва">
+            <div class="error-message" *ngIf="errors.city">{{ errors.city }}</div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label required">Улица</label>
+            <input type="text" class="form-input" [(ngModel)]="addressForm.street" [class.error]="errors.street" placeholder="ул. Ленина">
+            <div class="error-message" *ngIf="errors.street">{{ errors.street }}</div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label required">Дом</label>
+            <input type="text" class="form-input" [(ngModel)]="addressForm.house" [class.error]="errors.house" placeholder="15">
+            <div class="error-message" *ngIf="errors.house">{{ errors.house }}</div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Корпус</label>
+            <input type="text" class="form-input" [(ngModel)]="addressForm.housing" placeholder="2">
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Этаж</label>
+            <input type="text" class="form-input" [(ngModel)]="addressForm.floorNumber" placeholder="1">
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Офис/квартира</label>
+            <input type="text" class="form-input" [(ngModel)]="addressForm.office" placeholder="45">
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Почтовый индекс</label>
+            <input type="text" class="form-input" [(ngModel)]="addressForm.postIndex" placeholder="140100">
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Широта</label>
+            <input type="number" class="form-input" step="any" [(ngModel)]="addressForm.latitude" placeholder="55.7558">
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Долгота</label>
+            <input type="number" class="form-input" step="any" [(ngModel)]="addressForm.longitude" placeholder="37.6176">
+          </div>
+        </div>
+      </div>
+
+      <div class="modal-actions">
+        <button class="secondary-button" (click)="showAddressModal = false">Отмена</button>
+        <button class="primary-button" (click)="saveAddress()" [disabled]="isLoading">
+          <span *ngIf="!isLoading">Сохранить</span>
+          <span *ngIf="isLoading" class="button-spinner"></span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Модальное окно подтверждения удаления -->
+  <div class="modal-overlay" [class.show]="showDeleteConfirm" (click)="showDeleteConfirm = false">
+    <div class="modal-container small" (click)="$event.stopPropagation()">
+      <div class="modal-header">
+        <h2 class="modal-title">Подтверждение удаления</h2>
+        <button class="close-button" (click)="showDeleteConfirm = false">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="18" y1="6" x2="6" y2="18"/>
+            <line x1="6" y1="6" x2="18" y2="18"/>
+          </svg>
+        </button>
+=======
   <!-- Модальное окно для детального редактирования расписания -->
   <div class="modal-overlay" *ngIf="showScheduleModal" [class.show]="showScheduleModal" (click)="showScheduleModal = false">
     <div class="modal-container large" (click)="$event.stopPropagation()">
       <div class="modal-header">
         <h2 class="modal-title"><span class="title-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></span>Расписание работы</h2>
         <button class="close-button" (click)="showScheduleModal = false" title="Закрыть"><span class="icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></span></button>
+>>>>>>> cb6bcc0c1e8be95c21847c2c0c55cb7a5dee8793
       </div>
       <div class="modal-body">
+<<<<<<< HEAD
+        <div class="delete-content">
+          <div class="delete-icon">
+            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <polyline points="3 6 5 6 21 6"/>
+              <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>
+            </svg>
+          </div>
+          <h3>Вы уверены?</h3>
+          <p>Вы собираетесь удалить магазин <strong>"{{ selectedStore?.shortName }}"</strong></p>
+          <p class="delete-warning">Это действие нельзя отменить.</p>
+=======
         <div class="schedule-builder">
           <div class="schedule-header"><h4 class="schedule-title">Выберите рабочие часы</h4><button type="button" class="schedule-clear" (click)="clearSchedule()">Очистить всё</button></div>
           <div class="preset-buttons"><button *ngFor="let preset of schedulePresets" class="preset-btn" (click)="applySchedulePreset(preset.id)">{{ preset.label }}</button></div>
@@ -389,6 +796,7 @@
             <h4>Итоговое расписание</h4>
             <div class="summary-list"><div *ngFor="let day of daysOfWeek" class="summary-item"><span class="summary-day">{{ day.full }}</span><span class="summary-time">{{ getDaySchedule(day.value) }}</span></div></div>
           </div>
+>>>>>>> cb6bcc0c1e8be95c21847c2c0c55cb7a5dee8793
         </div>
         <div class="form-actions">
           <button type="button" class="secondary-button" (click)="showScheduleModal = false">Отмена</button>
@@ -472,25 +880,75 @@
     </div>
   </div>
 
+<<<<<<< HEAD
+  <!-- Модальное окно быстрого просмотра -->
+  <div class="modal-overlay" [class.show]="isShowQuickView" (click)="isShowQuickView = false">
+    <div class="modal-container" (click)="$event.stopPropagation()">
+      <div class="modal-header">
+        <h2 class="modal-title">Быстрый просмотр</h2>
+        <button class="close-button" (click)="isShowQuickView = false">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="18" y1="6" x2="6" y2="18"/>
+            <line x1="6" y1="6" x2="18" y2="18"/>
+          </svg>
+        </button>
+=======
   <div class="modal-overlay" *ngIf="isShowQuickView" [class.show]="isShowQuickView" (click)="isShowQuickView = false">
     <div class="modal-container" (click)="$event.stopPropagation()">
       <div class="modal-header">
         <h2 class="modal-title"><span class="title-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></span>Быстрый просмотр</h2>
         <button class="close-button" (click)="isShowQuickView = false" title="Закрыть"><span class="icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></span></button>
+>>>>>>> cb6bcc0c1e8be95c21847c2c0c55cb7a5dee8793
       </div>
       <div class="modal-body">
         <div class="quickview-content" *ngIf="quickViewData.store">
           <div class="quickview-header">
+<<<<<<< HEAD
+            <div class="quickview-icon large">
+              <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                <rect x="2" y="7" width="20" height="14" rx="2" ry="2"/>
+                <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/>
+              </svg>
+            </div>
+            <div class="quickview-info">
+              <h3>{{ quickViewData.store.shortName }}</h3>
+              <p>{{ quickViewData.store.fullName }}</p>
+            </div>
+=======
             <div class="quickview-icon large"><ng-container [ngSwitch]="quickViewData.store!.productPlaceType"><svg *ngSwitchCase="1" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg><svg *ngSwitchDefault width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 9l1-5h16l1 5"/><path d="M5 9v11a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9"/><path d="M9 21V13h6v8"/></svg></ng-container></div>
             <div class="quickview-info"><h3>{{ quickViewData.store!.shortName }}</h3><p>{{ quickViewData.store!.fullName }}</p></div>
+>>>>>>> cb6bcc0c1e8be95c21847c2c0c55cb7a5dee8793
           </div>
           <div class="quickview-details">
+<<<<<<< HEAD
+            <div class="detail-row">
+              <span class="detail-label">Тип:</span>
+              <span class="detail-value">{{ getStoreTypeLabel(quickViewData.store.productPlaceType) }}</span>
+            </div>
+            <div class="detail-row" *ngIf="quickViewData.store.phoneNumber">
+              <span class="detail-label">Телефон:</span>
+              <span class="detail-value">{{ quickViewData.store.phoneNumber }}</span>
+            </div>
+            <div class="detail-row" *ngIf="quickViewData.store.email">
+              <span class="detail-label">Email:</span>
+              <span class="detail-value">{{ quickViewData.store.email }}</span>
+            </div>
+            <div class="detail-row" *ngIf="quickViewData.store.address">
+              <span class="detail-label">Адрес:</span>
+              <span class="detail-value">{{ getFullAddress(quickViewData.store.address) }}</span>
+            </div>
+            <div class="detail-row" *ngIf="quickViewData.store.partner">
+              <span class="detail-label">Партнер:</span>
+              <span class="detail-value">{{ quickViewData.store.partner.shortName }}</span>
+            </div>
+=======
             <div class="detail-row"><span class="detail-label">Тип:</span><span class="detail-value">{{ getStoreTypeLabel(quickViewData.store!.productPlaceType) }}</span></div>
             <div class="detail-row" *ngIf="quickViewData.store!.phoneNumber"><span class="detail-label">Телефон:</span><span class="detail-value">{{ quickViewData.store!.phoneNumber }}</span></div>
             <div class="detail-row" *ngIf="quickViewData.store!.email"><span class="detail-label">Email:</span><span class="detail-value">{{ quickViewData.store!.email }}</span></div>
             <div class="detail-row" *ngIf="quickViewData.store!.address"><span class="detail-label">Адрес:</span><span class="detail-value">{{ getFullAddress(quickViewData.store!.address) }}</span></div>
             <div class="detail-row"><span class="detail-label">Доставка:</span><span class="detail-value">{{ quickViewData.store!.isDeliveryIncluded ? 'Да' : 'Нет' }}</span></div>
             <div class="detail-row" *ngIf="quickViewData.store!.storeSchedule"><span class="detail-label">Расписание:</span><span class="detail-value">{{ getScheduleDisplay(quickViewData.store!.storeSchedule) }}</span></div>
+>>>>>>> cb6bcc0c1e8be95c21847c2c0c55cb7a5dee8793
           </div>
           <div class="quickview-sections" *ngIf="quickViewData.store!.getInstructions?.length">
             <h4>Инструкции по получению</h4>
